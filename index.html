@@ -58,7 +58,11 @@ html,body{height:100%;background:#EEF4FF;font-family:"DM Sans",sans-serif;color:
 .nb.on{color:var(--blue);}
 .pages{flex:1;overflow:hidden;}
 .pg{display:none;height:100%;overflow-y:auto;padding:15px 15px 10px;}
-.pg.on{display:block;}
+.pg.on{display:block;animation:pgFadeIn .28s ease;}
+@keyframes pgFadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+.btn-b,.expbtn,.pr-btn{transition:transform .12s ease,opacity .12s ease;}
+.btn-b:active,.expbtn:active,.pr-btn:active{transform:scale(.97);}
+.dtab,.ftab{transition:background .15s ease,color .15s ease;}
 .pg-title{font-family:"DM Serif Display",serif;font-size:21px;color:var(--g800);margin-bottom:3px;}
 .pg-date{font-size:12px;color:var(--g400);margin-bottom:14px;font-weight:500;}
 .card{background:var(--w);border-radius:var(--r);padding:17px;margin-bottom:13px;box-shadow:var(--sh);}
@@ -194,6 +198,78 @@ html,body{height:100%;background:#EEF4FF;font-family:"DM Sans",sans-serif;color:
 .ro-ban svg{width:18px;height:18px;stroke:#C2410C;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;}
 .ro-ban p{font-size:12px;color:#C2410C;font-weight:600;}
 .info-box{padding:11px 13px;background:var(--blue-u);border-radius:var(--r-sm);border-left:3px solid var(--blue);margin-top:11px;}
+.info-box p{font-size:12.5px;color:var(--g600);}
+
+/* Achievement */
+.ach-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;}
+.ach-stat{background:var(--blue-u);border-radius:11px;padding:10px 11px;text-align:center;}
+.ach-stat-v{font-family:"DM Serif Display",serif;font-size:22px;color:var(--blue);}
+.ach-stat-l{font-size:10px;color:var(--g500);font-weight:600;margin-top:2px;}
+.ach-badge-row{font-size:13px;color:var(--g600);margin-top:4px;display:flex;align-items:center;gap:6px;}
+
+/* Edukasi */
+.edu-item{background:var(--g50);border-radius:11px;padding:11px 12px;margin-bottom:8px;cursor:pointer;transition:background .15s;}
+.edu-item:hover{background:var(--blue-u);}
+.edu-item.unread{border-left:3px solid var(--blue);background:var(--blue-u);}
+.edu-item-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px;gap:8px;}
+.edu-badge{font-size:10px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--g200);color:var(--g600);white-space:nowrap;}
+.edu-badge.nurse{background:var(--purple-s);color:var(--purple);}
+.edu-badge.system{background:var(--blue-l);color:var(--blue);}
+.edu-dot{width:8px;height:8px;border-radius:50%;background:var(--red);flex-shrink:0;}
+.edu-read{font-size:10px;color:var(--g400);font-weight:600;}
+.edu-item-title{font-size:13.5px;font-weight:700;color:var(--g800);margin-bottom:2px;}
+.edu-item-date{font-size:11px;color:var(--g400);}
+
+/* Celebration overlay */
+.celeb-overlay{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:2000;display:flex;align-items:center;justify-content:center;padding:20px;}
+.celeb-overlay.hidden{display:none!important;}
+.celeb-confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none;}
+.celeb-confetti span{position:absolute;top:-10px;width:8px;height:14px;opacity:.9;border-radius:2px;animation:confetti-fall linear forwards;}
+@keyframes confetti-fall{to{transform:translateY(110vh) rotate(540deg);opacity:.2;}}
+.celeb-card{position:relative;background:var(--w);border-radius:20px;padding:28px 24px;max-width:320px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3);animation:celeb-pop .4s cubic-bezier(.34,1.56,.64,1);}
+@keyframes celeb-pop{0%{transform:scale(.7);opacity:0}100%{transform:scale(1);opacity:1}}
+.celeb-badge{font-size:56px;animation:badge-bounce .8s ease;margin-bottom:6px;}
+@keyframes badge-bounce{0%{transform:scale(0) rotate(-20deg)}60%{transform:scale(1.2) rotate(8deg)}100%{transform:scale(1) rotate(0)}}
+.celeb-title{font-family:"DM Serif Display",serif;font-size:22px;color:var(--g800);margin-bottom:4px;}
+.celeb-sub{font-size:13px;color:var(--g500);margin-bottom:18px;}
+.celeb-stats{display:flex;gap:10px;margin-bottom:16px;}
+.celeb-stat{flex:1;background:var(--blue-u);border-radius:12px;padding:12px 8px;}
+.celeb-stat-v{font-size:20px;font-weight:700;color:var(--blue);}
+.celeb-stat-l{font-size:10px;color:var(--g500);margin-top:2px;}
+.celeb-newbadge{background:var(--yellow-s);color:#92400e;font-size:12px;font-weight:600;padding:8px 10px;border-radius:10px;margin-bottom:14px;}
+.celeb-newbadge.hidden{display:none;}
+
+/* Reminder checklist */
+.rem-item{display:flex;align-items:center;gap:9px;padding:10px 11px;border-radius:11px;margin-bottom:7px;font-size:13px;}
+.rem-item.done{background:var(--green-s);}
+.rem-item.pending{background:var(--yellow-s);cursor:pointer;}
+.rem-ico{font-size:15px;flex-shrink:0;}
+.rem-lbl{flex:1;font-weight:600;color:var(--g700);}
+.rem-cta{font-size:11px;font-weight:700;color:var(--yellow);background:var(--w);padding:3px 9px;border-radius:99px;flex-shrink:0;}
+
+/* Timeline */
+.tl-date{font-size:11.5px;font-weight:700;color:var(--g400);text-transform:uppercase;letter-spacing:.03em;margin:14px 0 8px;}
+.tl-date:first-child{margin-top:0;}
+.tl-item{display:flex;gap:11px;padding:9px 0;border-left:2px solid var(--g100);margin-left:13px;padding-left:16px;position:relative;}
+.tl-item:last-child{border-left:2px solid transparent;}
+.tl-item::before{content:"";position:absolute;left:-7px;top:12px;width:10px;height:10px;border-radius:50%;background:var(--blue);border:2px solid var(--w);}
+.tl-ico{font-size:16px;flex-shrink:0;line-height:1.3;}
+.tl-body{flex:1;}
+.tl-lbl{font-size:13px;font-weight:600;color:var(--g700);}
+.tl-detail{font-size:11.5px;color:var(--g400);margin-top:1px;}
+
+/* Pusat Edukasi accordion */
+.edu-acc{border-bottom:1px solid var(--g100);padding:12px 0;cursor:pointer;}
+.edu-acc:last-child{border-bottom:none;}
+.edu-acc-h{display:flex;align-items:center;gap:10px;}
+.edu-acc-ico{font-size:18px;}
+.edu-acc-t{flex:1;font-size:13.5px;font-weight:700;color:var(--g800);}
+.edu-acc-chev{font-size:11px;color:var(--g400);transition:transform .2s;flex-shrink:0;}
+.edu-acc.open .edu-acc-chev{transform:rotate(180deg);}
+.edu-acc-body{max-height:0;overflow:hidden;transition:max-height .3s ease;font-size:12.5px;color:var(--g600);line-height:1.6;}
+.edu-acc-body p{margin:0 0 8px;}
+.edu-acc-body p:last-child{margin-bottom:0;}
+.edu-acc.open .edu-acc-body{max-height:700px;margin-top:9px;}
 .info-box strong{font-size:12px;color:var(--blue);display:block;margin-bottom:3px;}
 .info-box p{font-size:12px;color:var(--g600);line-height:1.55;}
 .expbtn{width:100%;padding:12px;background:var(--w);border:1.5px solid var(--g200);border-radius:var(--r-sm);font-family:"DM Sans",sans-serif;font-size:13px;font-weight:700;color:var(--g700);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:9px;}
@@ -301,10 +377,62 @@ html,body{height:100%;background:#EEF4FF;font-family:"DM Sans",sans-serif;color:
         </div>
       </div>
       <div class="mot"><div class="mot-ico">&#127754;</div><p id="mot-txt">Setiap tetes yang kamu kendalikan adalah kemenangan kecil untuk kesehatanmu.</p></div>
+
+      <!-- Early Warning System -->
+      <div class="card" id="ews-card">
+        <div class="chdr"><div class="cico" style="background:var(--green-s)"><svg viewBox="0 0 24 24" stroke="var(--green)" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.29 3.86l-8.48 14.7A2 2 0 003.53 21h16.94a2 2 0 001.72-3.01L14.71 3.86a2 2 0 00-3.42 0z"/></svg></div><div><div class="ctitle">Status Kondisi (Early Warning)</div><div class="csub" id="ews-sub">--</div></div></div>
+        <div id="ews-body"><div class="empty" style="padding:8px 0"><p>Memuat...</p></div></div>
+      </div>
+
+      <!-- Reminder & Pengingat Harian -->
+      <div class="card" id="rem-today-card">
+        <div class="chdr"><div class="cico" style="background:var(--blue-l)"><svg viewBox="0 0 24 24" stroke="var(--blue)" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg></div><div><div class="ctitle">Pengingat Hari Ini</div><div class="csub" id="rem-sub">--</div></div></div>
+        <div id="rem-list"></div>
+      </div>
+
+      <!-- Catatan Kondisi Harian -->
+      <div class="card" id="catatan-card">
+        <div class="chdr"><div class="cico" style="background:#FFF7ED"><svg viewBox="0 0 24 24" stroke="#C2410C" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 013 3L12 15l-4 1 1-4z"/></svg></div><div><div class="ctitle">Catatan Kondisi Hari Ini</div><div class="csub">Ceritakan bagaimana kondisimu hari ini</div></div></div>
+        <div class="fgrid">
+          <div class="fl full"><label>Keluhan (opsional)</label><input id="cat-keluhan" placeholder="Misal: Pusing, mual, tidak ada keluhan"/></div>
+          <div class="fl"><label>Rasa Haus</label><select id="cat-haus"><option value="">Pilih</option><option>Tidak Haus</option><option>Ringan</option><option>Sedang</option><option>Berat</option></select></div>
+          <div class="fl"><label>Nafsu Makan</label><select id="cat-nafsu"><option value="">Pilih</option><option>Baik</option><option>Menurun</option><option>Tidak Ada Nafsu Makan</option></select></div>
+          <div class="fl full"><label>Kondisi Tubuh (opsional)</label><input id="cat-kondisi" placeholder="Misal: Lemas, bengkak kaki, sesak napas"/></div>
+          <div class="fl full"><label>Catatan Lainnya (opsional)</label><textarea id="cat-lainnya" rows="3" placeholder="Tuliskan hal lain yang ingin disampaikan..." style="width:100%;font-family:inherit;font-size:14px;padding:11px;border:1.5px solid var(--g200);border-radius:var(--r-sm);resize:vertical;box-sizing:border-box"></textarea></div>
+        </div>
+        <button class="btn-b full" id="btn-savecatatan" onclick="saveCatatan()">Simpan Catatan Hari Ini</button>
+      </div>
+
+      <!-- Akses Cepat Pusat Edukasi -->
+      <button class="expbtn" onclick="goPage('pg-pusat-edukasi')"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>Buka Pusat Edukasi</button>
+
       <div class="mgrid">
         <div class="mc"><div class="mc-ico" style="background:#F0FDF4"><svg viewBox="0 0 24 24" stroke="#16A34A" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div><div class="mc-v" id="h-idwg">--</div><div class="mc-l">IDWG Terakhir</div></div>
         <div class="mc"><div class="mc-ico" style="background:#FFF7ED"><svg viewBox="0 0 24 24" stroke="#D97706" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg></div><div class="mc-v" id="h-bbpre">--</div><div class="mc-l">BB Pre-HD Terakhir</div></div>
         <div class="mc" style="grid-column:1/-1"><div class="chdr" style="margin-bottom:8px"><div class="cico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div class="ctitle">Jadwal HD Terdekat</div></div><div id="h-jadwal"><div class="empty" style="padding:9px 0"><div class="emp-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><p>Belum ada jadwal HD.</p></div></div></div>
+      </div>
+
+      <!-- Kartu Achievement Harian -->
+      <div class="card" id="ach-card">
+        <div class="chdr"><div class="cico" style="background:var(--yellow-s)"><svg viewBox="0 0 24 24" stroke="var(--yellow)" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M8.21 13.89L7 23l5-3 5 3-1.21-9.12"/></svg></div><div><div class="ctitle">Achievement Hari Ini</div><div class="csub" id="ach-sub">--</div></div></div>
+        <div id="ach-body"><div class="empty" style="padding:8px 0"><p>Memuat...</p></div></div>
+      </div>
+
+      <!-- Notifikasi Edukasi -->
+      <div class="card hidden" id="edu-notif-card">
+        <div class="chdr"><div class="cico" style="background:var(--blue-l)"><svg viewBox="0 0 24 24" stroke="var(--blue)" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><div><div class="ctitle">Notifikasi Edukasi</div><div class="csub" id="edu-notif-sub">--</div></div></div>
+        <div id="edu-notif-list"></div>
+        <button class="expbtn" onclick="goPage('pg-edukasi')" style="margin-top:8px;width:100%">Lihat Semua Edukasi</button>
+        <button class="expbtn" onclick="goPage('pg-pusat-edukasi')" style="width:100%">📚 Buka Pusat Edukasi</button>
+      </div>
+    </div>
+
+    <!-- ===== PASIEN: RIWAYAT EDUKASI ===== -->
+    <div id="pg-edukasi" class="pg">
+      <div class="pg-title">Riwayat Edukasi</div><div class="pg-date" id="edu-date"></div>
+      <button class="expbtn" onclick="goPage('pg-pusat-edukasi')" style="margin-bottom:13px"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>Buka Pusat Edukasi</button>
+      <div class="card" style="padding:13px">
+        <div id="edu-list"><div class="empty"><p>Memuat...</p></div></div>
       </div>
     </div>
 
@@ -385,10 +513,93 @@ html,body{height:100%;background:#EEF4FF;font-family:"DM Sans",sans-serif;color:
     </div>
 
     <!-- ===== PASIEN: RIWAYAT LENGKAP ===== -->
+    <!-- ===== PASIEN: TIMELINE MONITORING ===== -->
+    <!-- ===== PASIEN: PUSAT EDUKASI ===== -->
+    <div id="pg-pusat-edukasi" class="pg">
+      <div class="pg-title">Pusat Edukasi</div><div class="pg-date" id="pe-date"></div>
+
+      <div class="card" style="padding:13px">
+        <div class="edu-acc" onclick="toggleAcc(this)">
+          <div class="edu-acc-h"><span class="edu-acc-ico">💧</span><span class="edu-acc-t">Pembatasan Cairan pada Pasien Hemodialisis</span><span class="edu-acc-chev">▾</span></div>
+          <div class="edu-acc-body"><p>Pasien hemodialisis umumnya mengalami penurunan atau hilangnya fungsi ginjal untuk membuang kelebihan cairan dari tubuh. Karena itu, jumlah cairan yang masuk perlu dibatasi sesuai target yang ditentukan tim medis, biasanya berdasarkan jumlah urin yang masih dihasilkan ditambah sekitar 500 ml untuk mengganti kehilangan cairan melalui keringat dan pernapasan.</p><p>Cairan tidak hanya berasal dari minuman, tetapi juga dari makanan berkuah, buah-buahan berair, dan es. Membatasi cairan membantu mencegah penumpukan cairan berlebih di antara jadwal hemodialisis.</p></div>
+        </div>
+        <div class="edu-acc" onclick="toggleAcc(this)">
+          <div class="edu-acc-h"><span class="edu-acc-ico">🧊</span><span class="edu-acc-t">Cara Mengurangi Rasa Haus</span><span class="edu-acc-chev">▾</span></div>
+          <div class="edu-acc-body"><p>Rasa haus adalah tantangan umum bagi pasien dengan pembatasan cairan. Beberapa cara yang dapat membantu:</p><ul style="margin:6px 0 0 18px;padding:0"><li>Kumur dengan air dingin tanpa menelannya.</li><li>Mengulum es batu kecil perlahan (tetap dihitung sebagai asupan cairan).</li><li>Mengunyah permen karet bebas gula.</li><li>Menghindari makanan asin dan berbumbu tajam yang memicu rasa haus.</li><li>Membagi jatah cairan harian ke porsi-porsi kecil sepanjang hari.</li></ul></div>
+        </div>
+        <div class="edu-acc" onclick="toggleAcc(this)">
+          <div class="edu-acc-h"><span class="edu-acc-ico">🧂</span><span class="edu-acc-t">Diet Rendah Natrium</span><span class="edu-acc-chev">▾</span></div>
+          <div class="edu-acc-body"><p>Konsumsi natrium (garam) yang tinggi dapat meningkatkan rasa haus dan menyebabkan tubuh menahan lebih banyak cairan. Kurangi konsumsi makanan olahan, makanan kaleng, camilan asin, kecap, dan penyedap rasa instan.</p><p>Gunakan rempah alami seperti bawang putih, jahe, atau daun jeruk sebagai pengganti garam untuk menambah cita rasa masakan tanpa menambah natrium.</p></div>
+        </div>
+        <div class="edu-acc" onclick="toggleAcc(this)">
+          <div class="edu-acc-h"><span class="edu-acc-ico">⚖️</span><span class="edu-acc-t">Pentingnya Menjaga IDWG</span><span class="edu-acc-chev">▾</span></div>
+          <div class="edu-acc-body">
+            <p>IDWG (Interdialytic Weight Gain) adalah kenaikan berat badan yang terjadi di antara dua sesi hemodialisis, mencerminkan jumlah cairan yang tertahan dalam tubuh. IDWG yang terlalu tinggi dapat meningkatkan risiko tekanan darah tinggi, sesak napas, dan beban kerja jantung yang berlebihan.</p>
+            <svg viewBox="0 0 280 90" style="width:100%;height:auto;margin:10px 0" xmlns="http://www.w3.org/2000/svg">
+              <rect x="10" y="55" width="60" height="25" rx="4" fill="#DCFCE7"/><text x="40" y="70" font-size="10" text-anchor="middle" fill="#166534">Aman ≤3%</text>
+              <rect x="110" y="45" width="60" height="35" rx="4" fill="#FEF3C7"/><text x="140" y="65" font-size="10" text-anchor="middle" fill="#92400E">Waspada</text><text x="140" y="76" font-size="9" text-anchor="middle" fill="#92400E">3-5%</text>
+              <rect x="210" y="30" width="60" height="50" rx="4" fill="#FEE2E2"/><text x="240" y="52" font-size="10" text-anchor="middle" fill="#991B1B">Berisiko</text><text x="240" y="63" font-size="9" text-anchor="middle" fill="#991B1B">&gt;5%</text>
+            </svg>
+            <p>Memantau IDWG secara rutin membantu pasien dan tim medis mengevaluasi kepatuhan terhadap pembatasan cairan dari waktu ke waktu.</p>
+          </div>
+        </div>
+        <div class="edu-acc" onclick="toggleAcc(this)">
+          <div class="edu-acc-h"><span class="edu-acc-ico">📅</span><span class="edu-acc-t">Pentingnya Kepatuhan Jadwal Hemodialisis</span><span class="edu-acc-chev">▾</span></div>
+          <div class="edu-acc-body"><p>Menjalani hemodialisis sesuai jadwal sangat penting untuk membuang racun dan kelebihan cairan dari tubuh secara teratur. Melewatkan atau memperpendek sesi HD dapat menyebabkan penumpukan cairan dan racun yang berbahaya.</p><p>Jika ada kendala menghadiri jadwal HD, segera diskusikan dengan perawat atau tim medis untuk mencari solusi terbaik.</p></div>
+        </div>
+        <div class="edu-acc" onclick="toggleAcc(this)">
+          <div class="edu-acc-h"><span class="edu-acc-ico">🚨</span><span class="edu-acc-t">Pencegahan Hipervolemia</span><span class="edu-acc-chev">▾</span></div>
+          <div class="edu-acc-body"><p>Hipervolemia adalah kondisi kelebihan cairan dalam tubuh yang dapat membebani jantung dan paru-paru. Langkah pencegahan meliputi:</p><ul style="margin:6px 0 0 18px;padding:0"><li>Mematuhi target cairan harian yang ditentukan.</li><li>Membatasi konsumsi natrium.</li><li>Memantau berat badan secara rutin, terutama sebelum dan sesudah HD.</li><li>Segera melaporkan gejala tidak biasa kepada perawat atau dokter.</li></ul></div>
+        </div>
+        <div class="edu-acc" onclick="toggleAcc(this)">
+          <div class="edu-acc-h"><span class="edu-acc-ico">⚠️</span><span class="edu-acc-t">Tanda dan Gejala Kelebihan Cairan</span><span class="edu-acc-chev">▾</span></div>
+          <div class="edu-acc-body"><p>Beberapa tanda kelebihan cairan yang perlu diwaspadai:</p><ul style="margin:6px 0 0 18px;padding:0"><li>Bengkak pada kaki, tangan, atau wajah.</li><li>Sesak napas, terutama saat berbaring.</li><li>Kenaikan berat badan yang cepat.</li><li>Tekanan darah tinggi.</li><li>Rasa penuh atau tidak nyaman di perut.</li></ul><p>Jika mengalami gejala-gejala ini, segera hubungi perawat atau fasilitas kesehatan terdekat.</p></div>
+        </div>
+      </div>
+
+      <div class="card" style="padding:13px">
+        <div class="chdr"><div class="cico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div><div class="ctitle">Tanya Jawab (FAQ)</div></div>
+        <div class="edu-acc" onclick="toggleAcc(this)">
+          <div class="edu-acc-h"><span class="edu-acc-t">Apakah es batu termasuk asupan cairan?</span><span class="edu-acc-chev">▾</span></div>
+          <div class="edu-acc-body"><p>Ya, es batu tetap dihitung sebagai cairan karena akan mencair menjadi air. Namun mengulum es batu kecil perlahan dapat membantu meredakan rasa haus dengan jumlah cairan yang lebih sedikit dibanding minum langsung.</p></div>
+        </div>
+        <div class="edu-acc" onclick="toggleAcc(this)">
+          <div class="edu-acc-h"><span class="edu-acc-t">Bagaimana jika saya melebihi target cairan suatu hari?</span><span class="edu-acc-chev">▾</span></div>
+          <div class="edu-acc-body"><p>Jangan khawatir berlebihan, namun cobalah lebih ketat membatasi cairan pada hari berikutnya dan pantau berat badan Anda. Jika kelebihan cairan terjadi berulang kali, konsultasikan dengan perawat atau dokter Anda.</p></div>
+        </div>
+        <div class="edu-acc" onclick="toggleAcc(this)">
+          <div class="edu-acc-h"><span class="edu-acc-t">Apakah buah-buahan mempengaruhi asupan cairan?</span><span class="edu-acc-chev">▾</span></div>
+          <div class="edu-acc-body"><p>Ya, buah-buahan dengan kadar air tinggi seperti semangka, jeruk, dan melon menyumbang cairan cukup signifikan dan sebaiknya dikonsumsi dalam jumlah terbatas sesuai anjuran tim medis.</p></div>
+        </div>
+        <div class="edu-acc" onclick="toggleAcc(this)">
+          <div class="edu-acc-h"><span class="edu-acc-t">Kapan saya harus segera menghubungi perawat?</span><span class="edu-acc-chev">▾</span></div>
+          <div class="edu-acc-body"><p>Segera hubungi perawat jika mengalami sesak napas, bengkak yang bertambah parah, kenaikan berat badan drastis dalam waktu singkat, atau gejala tidak biasa lainnya.</p></div>
+        </div>
+      </div>
+      <p style="font-size:11px;color:var(--g400);text-align:center;padding:4px 0 14px">Materi video edukasi akan segera ditambahkan pada pembaruan berikutnya.</p>
+    </div>
+
+    <div id="pg-timeline" class="pg">
+      <div class="pg-title">Timeline Monitoring</div><div class="pg-date" id="tl-date"></div>
+      <div class="ftabs" id="tl-ftabs"><button class="ftab" onclick="fTimeline('7',this)">7 Hari</button><button class="ftab on" onclick="fTimeline('14',this)">14 Hari</button><button class="ftab" onclick="fTimeline('30',this)">30 Hari</button></div>
+      <div class="card" style="padding:13px">
+        <div id="tl-list"><div class="empty"><p>Memuat...</p></div></div>
+      </div>
+    </div>
+
     <div id="pg-riwayat" class="pg">
       <div class="pg-title">Riwayat &amp; Ekspor</div><div class="pg-date" id="rv-date"></div>
       <!-- Filter range -->
       <div class="ftabs"><button class="ftab on" onclick="fHist('7',this)">7 Hari</button><button class="ftab" onclick="fHist('14',this)">14 Hari</button><button class="ftab" onclick="fHist('30',this)">30 Hari</button><button class="ftab" onclick="fHist('all',this)">Semua</button></div>
+
+      <!-- Ringkasan Monitoring -->
+      <div class="card">
+        <div class="chdr"><div class="cico" style="background:var(--blue-l)"><svg viewBox="0 0 24 24" stroke="var(--blue)" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div><div class="ctitle">Ringkasan Monitoring</div></div>
+        <div class="ftabs" id="ring-ftabs" style="margin-bottom:13px"><button class="ftab on" onclick="fRingkasan('week',this)">Mingguan</button><button class="ftab" onclick="fRingkasan('month',this)">Bulanan</button></div>
+        <div class="fluid-chart hidden" id="ring-chart-wrap"><canvas id="ring-chart"></canvas></div>
+        <div id="ringkasan-body"><div class="empty" style="padding:8px 0"><p>Memuat...</p></div></div>
+        <button class="expbtn" style="margin-top:9px" onclick="goPage('pg-timeline')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Lihat Timeline Monitoring</button>
+      </div>
 
       <!-- Riwayat Cairan -->
       <div class="rv-section">
@@ -411,6 +622,8 @@ html,body{height:100%;background:#EEF4FF;font-family:"DM Sans",sans-serif;color:
       <!-- Ekspor -->
       <div class="card">
         <div class="chdr"><div class="cico"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div><div class="ctitle">Ekspor Data</div></div>
+        <button class="expbtn" onclick="exportPDFReport(UID)"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Ekspor Laporan Lengkap (PDF)</button>
+        <button class="expbtn" onclick="exportExcelReport(UID)"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Ekspor Laporan Lengkap (Excel)</button>
         <button class="expbtn" onclick="exportCSV()"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Ekspor ke CSV (Excel)</button>
         <button class="expbtn" onclick="exportJSON()"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Ekspor JSON (Cadangan)</button>
       </div>
@@ -447,6 +660,14 @@ html,body{height:100%;background:#EEF4FF;font-family:"DM Sans",sans-serif;color:
         </div>
         <button class="btn-b full" id="btn-saveprofil" onclick="saveProfil()">Simpan ke Firebase</button>
       </div>
+      <div class="card" id="rem-settings-card">
+        <div class="chdr"><div class="cico" style="background:var(--blue-l)"><svg viewBox="0 0 24 24" stroke="var(--blue)" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg></div><div class="ctitle">Pengingat Harian</div></div>
+        <div class="fgrid">
+          <div class="fl full"><label>Waktu Pengingat Pencatatan Harian</label><input id="p-remind" type="time" value="20:00"/></div>
+        </div>
+        <button class="btn-b full" onclick="saveReminderTime()">Simpan Waktu Pengingat</button>
+        <p style="font-size:11.5px;color:var(--g400);margin-top:8px">Sistem akan mengingatkan Anda untuk mencatat cairan masuk, cairan keluar, dan berat badan pada waktu ini apabila belum diisi (selama aplikasi terbuka).</p>
+      </div>
       <div class="card">
         <div class="chdr"><div class="cico"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/></svg></div><div class="ctitle">Informasi Akun</div></div>
         <div class="irows">
@@ -466,6 +687,19 @@ html,body{height:100%;background:#EEF4FF;font-family:"DM Sans",sans-serif;color:
         <div class="nstat"><div class="nstat-v" id="nrs-total">0</div><div class="nstat-l">Total Pasien</div></div>
         <div class="nstat"><div class="nstat-v" style="color:var(--red)" id="nrs-alert">0</div><div class="nstat-l">Perlu Perhatian</div></div>
         <div class="nstat"><div class="nstat-v" style="color:var(--green)" id="nrs-aman">0</div><div class="nstat-l">Status Aman</div></div>
+      </div>
+      <!-- Statistik Monitoring Pasien -->
+      <div class="card">
+        <div class="chdr"><div class="cico" style="background:var(--purple-s)"><svg viewBox="0 0 24 24" stroke="var(--purple)" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg></div><div class="ctitle">Statistik Monitoring Pasien</div></div>
+        <div class="mgrid">
+          <div class="mc"><div class="mc-v" id="st-tercapai" style="color:var(--green)">0</div><div class="mc-l">Capai Target Hari Ini</div></div>
+          <div class="mc"><div class="mc-v" id="st-lebih" style="color:var(--red)">0</div><div class="mc-l">Lebihi Target Hari Ini</div></div>
+          <div class="mc"><div class="mc-v" id="st-peringatan" style="color:var(--yellow)">0</div><div class="mc-l">Status Peringatan</div></div>
+          <div class="mc"><div class="mc-v" id="st-idwg">--</div><div class="mc-l">Rata-rata IDWG Semua Pasien</div></div>
+          <div class="mc"><div class="mc-v" id="st-hd">--</div><div class="mc-l">Kepatuhan Jadwal HD</div></div>
+          <div class="mc"><div class="mc-v" id="st-edukirim">0</div><div class="mc-l">Edukasi Terkirim</div></div>
+          <div class="mc" style="grid-column:1/-1"><div class="mc-v" id="st-edubaca">0</div><div class="mc-l">Pasien Sudah Membaca Edukasi Terbaru</div></div>
+        </div>
       </div>
       <!-- Jadwal HD Hari Ini -->
       <div class="card">
@@ -535,7 +769,9 @@ html,body{height:100%;background:#EEF4FF;font-family:"DM Sans",sans-serif;color:
       <button class="dtab" onclick="showDTab('dt-neraca',this)">Neraca</button>
       <button class="dtab" onclick="showDTab('dt-bb',this)">Berat/IDWG</button>
       <button class="dtab" onclick="showDTab('dt-jadwal',this)">Jadwal</button>
-      <button class="dtab" onclick="showDTab('dt-grafik',this)">Grafik</button>
+      <button class="dtab" onclick="showDTab('dt-grafik',this);drawNdGrafik();">Grafik</button>
+      <button class="dtab" onclick="showDTab('dt-edukasi',this)">Edukasi</button>
+      <button class="dtab" onclick="showDTab('dt-timeline',this);renderNurseTimeline();">Timeline</button>
     </div>
 
     <!-- Tab Profil -->
@@ -549,10 +785,30 @@ html,body{height:100%;background:#EEF4FF;font-family:"DM Sans",sans-serif;color:
           <div class="fl full"><label>Email</label><input id="nd-email" disabled/></div>
         </div>
       </div>
+      <!-- Ekspor Laporan Pasien -->
+      <div class="card">
+        <div class="chdr"><div class="cico"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div><div class="ctitle">Ekspor Laporan Pasien</div></div>
+        <button class="expbtn" onclick="exportPDFReport(_detUID)"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Ekspor Laporan Lengkap (PDF)</button>
+        <button class="expbtn" onclick="exportExcelReport(_detUID)"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Ekspor Laporan Lengkap (Excel)</button>
+      </div>
       <!-- Ringkasan klinis hari ini -->
       <div class="card">
         <div class="chdr"><div class="cico"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><div class="ctitle">Ringkasan Klinis Hari Ini</div></div>
         <div id="nd-ringkasan"></div>
+      </div>
+      <!-- Catatan Harian Pasien -->
+      <div class="card">
+        <div class="chdr"><div class="cico" style="background:#FFF7ED"><svg viewBox="0 0 24 24" stroke="#C2410C" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 013 3L12 15l-4 1 1-4z"/></svg></div><div class="ctitle">Catatan Harian Pasien (7 Hari Terakhir)</div></div>
+        <div id="nd-catatan-list"><div class="empty" style="padding:8px 0"><p>Memuat...</p></div></div>
+      </div>
+      <!-- Target Cairan Individual -->
+      <div class="card">
+        <div class="chdr"><div class="cico" style="background:var(--purple-s)"><svg viewBox="0 0 24 24" stroke="var(--purple)" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg></div><div class="ctitle">Target Cairan Harian</div></div>
+        <div class="fgrid">
+          <div class="fl full"><label>Target Cairan (ml/hari)</label><input id="nd-target" type="number" placeholder="Otomatis: 500 + urin 24 jam"/></div>
+        </div>
+        <button class="btn-b full" id="btn-savetarget" onclick="saveTargetCairan()">Simpan Target</button>
+        <p style="font-size:11.5px;color:var(--g400);margin-top:8px">Kosongkan lalu simpan untuk kembali ke perhitungan otomatis (500 ml + jumlah urin 24 jam).</p>
       </div>
     </div>
 
@@ -606,6 +862,67 @@ html,body{height:100%;background:#EEF4FF;font-family:"DM Sans",sans-serif;color:
       </div>
     </div>
 
+    <!-- Tab Edukasi -->
+    <div id="dt-edukasi" class="dpanel">
+      <div class="info-box hidden" id="nd-edu-reco"></div>
+      <div class="card">
+        <div class="chdr"><div class="cico" style="background:var(--blue-l)"><svg viewBox="0 0 24 24" stroke="var(--blue)" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><div class="ctitle">Kirim Edukasi</div></div>
+        <div class="fgrid">
+          <div class="fl full"><label>Judul Edukasi</label><input id="nd-edu-title" placeholder="Misal: Pembatasan Cairan Harian"/></div>
+          <div class="fl full"><label>Kategori</label><select id="nd-edu-cat">
+            <option>Pembatasan Cairan</option>
+            <option>Diet Rendah Natrium</option>
+            <option>Pengingat Jadwal Hemodialisis</option>
+            <option>Motivasi</option>
+            <option>Hasil Monitoring</option>
+            <option>Edukasi Lainnya</option>
+          </select></div>
+          <div class="fl full"><label>Isi Edukasi / Catatan</label><textarea id="nd-edu-content" rows="4" placeholder="Tuliskan edukasi atau catatan untuk pasien..." style="width:100%;font-family:inherit;font-size:14px;padding:11px;border:1.5px solid var(--g200);border-radius:var(--r-sm);resize:vertical;box-sizing:border-box"></textarea></div>
+        </div>
+        <button class="btn-b full" id="btn-send-edu" onclick="sendEdukasi()">Kirim Edukasi</button>
+      </div>
+      <div class="card">
+        <div class="chdr"><div class="cico"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><div class="ctitle">Riwayat Edukasi Terkirim</div></div>
+        <div id="nd-edu-list"><div class="empty" style="padding:8px 0"><p>Memuat...</p></div></div>
+      </div>
+    </div>
+
+    <!-- Tab Timeline -->
+    <div id="dt-timeline" class="dpanel">
+      <div class="card">
+        <div class="chdr"><div class="cico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="ctitle">Timeline Monitoring Pasien</div></div>
+        <div class="ftabs" id="ndtl-ftabs" style="margin-bottom:13px"><button class="ftab" onclick="fTimelineNurse('7',this)">7 Hari</button><button class="ftab on" onclick="fTimelineNurse('14',this)">14 Hari</button><button class="ftab" onclick="fTimelineNurse('30',this)">30 Hari</button></div>
+        <div id="ndtl-list"><div class="empty" style="padding:8px 0"><p>Memuat...</p></div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- OVERLAY: EFEK PERAYAAN ACHIEVEMENT -->
+<div id="celeb-overlay" class="celeb-overlay hidden" onclick="closeCeleb()">
+  <div class="celeb-confetti" id="celeb-confetti"></div>
+  <div class="celeb-card" onclick="event.stopPropagation()">
+    <div class="celeb-badge" id="celeb-badge-ico">🏅</div>
+    <div class="celeb-title">Target Cairan Tercapai!</div>
+    <div class="celeb-sub" id="celeb-sub">Kamu berhasil menjaga asupan cairan hari ini.</div>
+    <div class="celeb-stats">
+      <div class="celeb-stat"><div class="celeb-stat-v" id="celeb-points">+10</div><div class="celeb-stat-l">Poin Self-Care</div></div>
+      <div class="celeb-stat"><div class="celeb-stat-v" id="celeb-streak">1</div><div class="celeb-stat-l">Hari Berturut-turut</div></div>
+    </div>
+    <div class="celeb-newbadge hidden" id="celeb-newbadge-box">🎖️ Badge Baru: <span id="celeb-newbadge-ico">🔥</span> <b id="celeb-newbadge-name">--</b></div>
+    <button class="btn-b full" onclick="closeCeleb()">Lanjutkan</button>
+  </div>
+</div>
+
+<!-- OVERLAY: DETAIL EDUKASI -->
+<div id="edu-detail-overlay" class="celeb-overlay hidden" onclick="closeEduDetail()">
+  <div class="celeb-card" style="text-align:left" onclick="event.stopPropagation()">
+    <span class="edu-badge system" id="edud-badge">Sistem</span>
+    <div class="celeb-title" id="edud-title" style="font-size:19px;margin-top:10px;text-align:left">--</div>
+    <div class="csub" id="edud-meta" style="margin-bottom:14px">--</div>
+    <p id="edud-content" style="font-size:14px;color:var(--g700);line-height:1.55;margin:0 0 18px"></p>
+    <button class="btn-b full" onclick="closeEduDetail()">Tutup</button>
   </div>
 </div>
 
@@ -613,6 +930,8 @@ html,body{height:100%;background:#EEF4FF;font-family:"DM Sans",sans-serif;color:
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 firebase.initializeApp({
   apiKey:"AIzaSyB2yNOqoU4-yZ9TnZFPP_YYsyXTt1v2rjk",
@@ -637,15 +956,27 @@ const cCairan=u=>db.collection("cairan").doc(u).collection("harian");
 const cKeluar=u=>db.collection("cairanKeluar").doc(u).collection("harian");
 const cBB=u=>db.collection("beratBadan").doc(u).collection("data");
 const cJadwal=u=>db.collection("jadwal").doc(u).collection("items");
+const cAch=u=>db.collection("achievements").doc(u);
+const cAchHarian=u=>cAch(u).collection("harian");
+const cEduk=u=>db.collection("edukasi").doc(u).collection("items");
+const cCatatan=u=>db.collection("catatan").doc(u).collection("harian");
+
+const BADGE_MILESTONES=[
+  {days:3,id:"m3",name:"Konsisten 3 Hari",icon:"🔥"},
+  {days:7,id:"m7",name:"Seminggu Penuh",icon:"⭐"},
+  {days:14,id:"m14",name:"Dua Minggu Kuat",icon:"🏆"},
+  {days:30,id:"m30",name:"Sebulan Istimewa",icon:"👑"}
+];
 
 // ===== HELPERS =====
 function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function addDaysStr(tgl,delta){const d=new Date(tgl+"T00:00:00");d.setDate(d.getDate()+delta);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 function getWaktu(){const h=new Date().getHours();if(h<12)return"Pagi";if(h<15)return"Siang";if(h<18)return"Sore";return"Malam";}
 function toast(msg){const el=document.getElementById("toast");clearTimeout(_tt);el.textContent=msg;el.classList.add("on");_tt=setTimeout(()=>el.classList.remove("on"),2500);}
 function amsg(t,c){const m=document.getElementById("a-msg");m.textContent=t;m.className="amsg "+c;}
 function setDates(){
   const ds=new Date().toLocaleDateString("id-ID",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
-  ["home-date","c-date","ko-date","bb-date","jd-date","rv-date","pr-date","nrs-date","gf-date","nrv-date"].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=ds;});
+  ["home-date","c-date","ko-date","bb-date","jd-date","rv-date","pr-date","nrs-date","gf-date","nrv-date","edu-date","tl-date","pe-date"].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=ds;});
   const el2=document.getElementById("ko-sub");if(el2)el2.textContent=ds;
   const el3=document.getElementById("nrs-date2");if(el3)el3.textContent=ds;
 }
@@ -745,24 +1076,25 @@ async function startApp(){
   await renderBBHistory();
   await renderJadwal();
   await updateHomeWeight();
-  if(isN){goPage("pg-nurse");await loadNurse();}else goPage("pg-home");
+  if(isN){goPage("pg-nurse");await loadNurse();}else{await renderAchievementCard();await renderEduNotif();await renderEWS();await loadTodayCatatan();initReminders();goPage("pg-home");}
 }
 
 function applyRole(isN){
   ["c-inp","bb-pre","bb-post","jd-tgl","jd-shift","jd-note","p-nama","p-usia","p-dw","p-urin","p-u24","p-dx","ko-uf","ko-urin","ko-muntah","ko-lain"].forEach(id=>{const el=document.getElementById(id);if(el)el.disabled=isN;});
   ["btn-add","btn-savebb","btn-addjd","btn-saveprofil","btn-reset","btn-savekeluar"].forEach(id=>{const el=document.getElementById(id);if(el)el.disabled=isN;});
   ["c-ro","bb-ro","ko-ro"].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.toggle("hidden",!isN);});
+  const remCard=document.getElementById("rem-settings-card");if(remCard)remCard.classList.toggle("hidden",isN);
 }
 
 // ===== PAGE NAVIGATION =====
-const NP={"pg-home":0,"pg-cairan":1,"pg-keluar":2,"pg-bb":3,"pg-jadwal":4,"pg-grafik":5,"pg-riwayat":6,"pg-profil":7};
+const NP={"pg-home":0,"pg-cairan":1,"pg-keluar":2,"pg-bb":3,"pg-jadwal":4,"pg-grafik":5,"pg-riwayat":6,"pg-profil":7,"pg-edukasi":-1,"pg-timeline":-1,"pg-pusat-edukasi":-1};
 const NN={"pg-nurse":0,"pg-nrs-riwayat":1,"pg-profil":2};
 function goPage(id){
   document.querySelectorAll(".pg").forEach(p=>p.classList.remove("on"));
   document.getElementById(id).classList.add("on");
   const isN=ROLE==="perawat",navId=isN?"bnav-n":"bnav-p",map=isN?NN:NP;
   document.querySelectorAll("#"+navId+" .nb").forEach((b,i)=>b.classList.toggle("on",i===(map[id]!==undefined?map[id]:0)));
-  if(id==="pg-riwayat"){renderHist(_hdays);renderRvBB(_hdays);renderRvJadwal();}
+  if(id==="pg-riwayat"){renderHist(_hdays);renderRvBB(_hdays);renderRvJadwal();renderRingkasan(_ringPeriod);}
   if(id==="pg-profil")loadProfilFS().then(p=>{if(p)fillProfil(p);});
   if(id==="pg-bb"){renderBBHistory();updateHomeWeight();}
   if(id==="pg-nurse")loadNurse();
@@ -770,6 +1102,8 @@ function goPage(id){
   if(id==="pg-cairan")refreshFluidUI();
   if(id==="pg-keluar")refreshKeluar();
   if(id==="pg-grafik")renderGrafik(_gfdays);
+  if(id==="pg-edukasi")renderEdukasiList();
+  if(id==="pg-timeline")renderPatientTimeline();
   if(id==="pg-nrs-riwayat"&&_detUID)loadNrsRiwayat(_detUID,_nrsHist);
 }
 
@@ -783,22 +1117,31 @@ function fillProfil(p){
   if(p.urin)document.getElementById("p-urin").value=p.urin;
   toggleUrin();
   if(p.dw)document.getElementById("bb-dw").textContent="BB Kering: "+p.dw+" kg";
+  const remEl=document.getElementById("p-remind");if(remEl)remEl.value=p.reminderTime||"20:00";
 }
 
 function toggleUrin(){document.getElementById("w-u24").classList.toggle("hidden",document.getElementById("p-urin").value!=="ada");}
-function computeBatas(p){BATAS=p.urin==="ada"?500+(p.u24||0):500;}
+function targetFromProfil(p){
+  if(p&&p.targetCairan&&p.targetCairan>0)return p.targetCairan;
+  if(p&&p.urin==="ada")return 500+(p.u24||0);
+  return 500;
+}
+function computeBatas(p){BATAS=targetFromProfil(p);}
 
 async function saveProfil(){
-  const profil={nama:document.getElementById("p-nama").value.trim(),usia:parseInt(document.getElementById("p-usia").value)||0,dw:parseFloat(document.getElementById("p-dw").value)||0,urin:document.getElementById("p-urin").value,u24:parseFloat(document.getElementById("p-u24").value)||0,dx:document.getElementById("p-dx").value,email:EMAIL,updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+  const remEl=document.getElementById("p-remind");
+  const profil={nama:document.getElementById("p-nama").value.trim(),usia:parseInt(document.getElementById("p-usia").value)||0,dw:parseFloat(document.getElementById("p-dw").value)||0,urin:document.getElementById("p-urin").value,u24:parseFloat(document.getElementById("p-u24").value)||0,dx:document.getElementById("p-dx").value,email:EMAIL,reminderTime:remEl?(remEl.value||"20:00"):"20:00",updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
   if(!profil.nama)return toast("Nama wajib diisi.");
   if(!profil.dw)return toast("BB Kering wajib diisi.");
   const btn=document.getElementById("btn-saveprofil");btn.disabled=true;btn.textContent="Menyimpan...";
   try{
     await cUsers().doc(UID).set(profil,{merge:true});
     await cDaftar().doc(UID).set({userId:UID,nama:profil.nama,email:EMAIL},{merge:true});
-    computeBatas(profil);
+    const merged=await loadProfilFS();
+    computeBatas(merged||profil);
     document.getElementById("home-title").textContent="Halo, "+profil.nama;
     document.getElementById("bb-dw").textContent="BB Kering: "+profil.dw+" kg";
+    await renderEWS();await renderReminderChecklist();
     toast("Profil tersimpan ke Firebase");
   }catch(e){toast("Gagal: "+e.message);}
   btn.disabled=false;btn.textContent="Simpan ke Firebase";
@@ -810,10 +1153,72 @@ async function getCairanFS(uid,tgl){try{const s=await cCairan(uid).doc(tgl).get(
 async function saveCairanFS(uid,tgl,items){
   const total=items.reduce((s,f)=>s+f.ml,0);
   const p=await loadProfilFS();
-  const batas=p?p.urin==="ada"?500+(p.u24||0):500:500;
+  const batas=targetFromProfil(p);
   const pct=batas?Math.round(Math.min(total/batas*100,100)):0;
   const status=!batas?"unknown":total>batas?"red":total/batas>0.8?"yellow":"green";
   await cCairan(uid).doc(tgl).set({items,total,batas,status,pct,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+  if(tgl===today()){
+    try{
+      const res=await evaluateDailyAchievement(uid,tgl,total,batas);
+      await generateAutoEducation(uid,tgl,total,batas);
+      await renderAchievementCard();
+      await renderEduNotif();
+      if(res&&res.celebrateNow)showCelebration(res);
+    }catch(e){console.error("Gagal evaluasi achievement/edukasi:",e);}
+  }
+}
+
+// ===== ACHIEVEMENT HARIAN =====
+async function evaluateDailyAchievement(uid,tgl,total,batas){
+  if(!batas)return null;
+  const achieved=total<=batas;
+  const achDoc=cAch(uid);
+  const [snap,harSnap]=await Promise.all([achDoc.get().catch(()=>null),cAchHarian(uid).doc(tgl).get().catch(()=>null)]);
+  const cur=snap&&snap.exists?snap.data():{points:0,streak:0,badges:[]};
+  const already=harSnap&&harSnap.exists?harSnap.data():null;
+  const alreadyAwarded=!!(already&&already.pointsAwarded);
+
+  let baseStreak=0;
+  if(achieved){
+    const ySnap=await cAchHarian(uid).doc(addDaysStr(tgl,-1)).get().catch(()=>null);
+    const yAchieved=ySnap&&ySnap.exists&&ySnap.data().achieved;
+    baseStreak=yAchieved?(ySnap.data().streak||0)+1:1;
+  }
+
+  let pointsDelta=0,newBadge=null,badges=cur.badges||[];
+  if(achieved&&!alreadyAwarded){
+    pointsDelta=10+Math.min(baseStreak*2,40);
+    for(const m of BADGE_MILESTONES){
+      if(baseStreak===m.days&&!badges.find(b=>b.id===m.id)){newBadge=m;badges=[...badges,{id:m.id,name:m.name,icon:m.icon,date:tgl}];}
+    }
+  }
+  const points=(cur.points||0)+pointsDelta;
+
+  await achDoc.set({points,streak:achieved?baseStreak:0,badges,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+  await cAchHarian(uid).doc(tgl).set({achieved,total,target:batas,pointsAwarded:alreadyAwarded||achieved,streak:achieved?baseStreak:0,ts:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+
+  return {achieved,streak:baseStreak,pointsDelta,totalPoints:points,newBadge,celebrateNow:achieved&&!alreadyAwarded};
+}
+
+// ===== EDUKASI OTOMATIS =====
+async function generateAutoEducation(uid,tgl,total,batas){
+  let title,content;
+  const overPct=batas?((total-batas)/batas*100):0;
+  if(total<=batas){
+    title="Kerja Bagus! Target Cairan Tercapai";
+    content="Asupan cairan hari ini ("+total+" ml) masih dalam batas target ("+batas+" ml). Pertahankan kebiasaan baik ini agar kondisi tubuh tetap stabil dan terhindar dari risiko kelebihan cairan.";
+  }else if(overPct<=15){
+    title="Cairan Sedikit Melebihi Target";
+    content="Asupan cairan hari ini ("+total+" ml) sedikit melebihi target ("+batas+" ml). Cobalah kurangi konsumsi cairan, gunakan gelas berukuran kecil, dan hisap es batu kecil untuk mengurangi rasa haus.";
+  }else{
+    title="Perhatian: Cairan Jauh Melebihi Target";
+    content="Asupan cairan hari ini ("+total+" ml) jauh melebihi target ("+batas+" ml). Kelebihan cairan yang berulang berisiko menyebabkan hipervolemia (sesak napas, bengkak, tekanan darah tinggi). Segera batasi konsumsi cairan dan pertimbangkan berkonsultasi dengan perawat.";
+  }
+  const ref=cEduk(uid).doc("auto_"+tgl);
+  const prev=await ref.get().catch(()=>null);
+  const prevData=prev&&prev.exists?prev.data():null;
+  const changed=!prevData||prevData.title!==title;
+  await ref.set({title,content,category:"Hasil Monitoring",fromType:"system",fromName:"Sistem FerFlow",date:tgl,read:changed?false:(prevData.read||false),createdAt:prevData&&prevData.createdAt?prevData.createdAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
 }
 
 async function addFluid(){
@@ -885,6 +1290,7 @@ async function refreshFluidUI(){
   }
   // Update neraca
   await refreshNeracaUI();
+  renderEWS();renderReminderChecklist();
 }
 
 // ===== CAIRAN KELUAR =====
@@ -902,6 +1308,7 @@ async function saveCairanKeluar(){
   try{
     await cKeluar(UID).doc(tgl).set({uf,urin,muntah,lain,total,date:tgl,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
     await refreshKeluar();
+    renderEWS();renderReminderChecklist();
     toast("Cairan keluar tersimpan");
   }catch(e){toast("Gagal: "+e.message);}
   btn.disabled=false;btn.textContent="Simpan Cairan Keluar";
@@ -993,6 +1400,7 @@ async function saveWeight(){
     showIDWGBox(dw,idwg,pct);
     await renderBBHistory();
     await updateHomeWeight();
+    renderEWS();renderReminderChecklist();
     toast("Data berat disimpan");
   }catch(e){toast("Gagal: "+e.message);}
   btn.disabled=false;btn.textContent="Simpan & Hitung IDWG";
@@ -1137,7 +1545,7 @@ async function renderJadwal(){
   let jadwal=[];
   try{const s=await cJadwal(UID).orderBy("tgl").get();jadwal=s.docs.map(d=>({id:d.id,...d.data()}));}catch{}
   const el=document.getElementById("jadwal-list");
-  if(!jadwal.length){el.innerHTML='<div class="empty"><div class="emp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--g400)" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><p>Belum ada jadwal HD.</p></div>';renderHomeJadwal([]);return;}
+  if(!jadwal.length){el.innerHTML='<div class="empty"><div class="emp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--g400)" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><p>Belum ada jadwal HD.</p></div>';renderHomeJadwal([]);renderReminderChecklist([]);return;}
   const tgl0=today();
   el.innerHTML=jadwal.map(j=>{
     const d=new Date(j.tgl);
@@ -1148,6 +1556,7 @@ async function renderJadwal(){
     return '<div class="jd-item '+cls+'"><div class="jd-date">'+d.getDate()+'</div><div style="flex:1"><div class="jd-hari">'+hari+'</div><div class="jd-shift">'+j.shift+(j.note?" - "+j.note:"")+"</div></div>"+del+"</div>";
   }).join("");
   renderHomeJadwal(jadwal);
+  renderReminderChecklist(jadwal);
 }
 
 function renderHomeJadwal(jadwal){
@@ -1230,21 +1639,36 @@ async function loadNurse(){
   try{
     const snap=await cDaftar().get();
     document.getElementById("nrs-total").textContent=snap.size;
-    if(snap.empty){el.innerHTML='<div class="empty"><div class="emp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--g400)" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><p>Belum ada pasien terdaftar.</p></div>';document.getElementById("nrs-alert").textContent=0;document.getElementById("nrs-aman").textContent=0;return;}
-    let alertN=0,safeN=0;const tgl=today();const rows=[];
+    if(snap.empty){el.innerHTML='<div class="empty"><div class="emp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--g400)" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><p>Belum ada pasien terdaftar.</p></div>';document.getElementById("nrs-alert").textContent=0;document.getElementById("nrs-aman").textContent=0;["st-tercapai","st-lebih","st-peringatan","st-edukirim"].forEach(id=>document.getElementById(id).textContent=0);document.getElementById("st-idwg").textContent="--";document.getElementById("st-hd").textContent="--";document.getElementById("st-edubaca").textContent="0 dari 0 pasien";return;}
+    let alertN=0,safeN=0,warnN=0,sumIdwgAll=0,cntIdwgAll=0,pastJadwalCount=0,hadirCount=0,eduSentTotal=0,patientsWithEdu=0,patientsReadLatest=0;
+    const tgl=today();const rows=[];
     for(const doc of snap.docs){
       const uid=doc.id;
-      const pSnap=await cUsers().doc(uid).get();
-      const cSnap=await cCairan(uid).doc(tgl).get();
+      const [pSnap,cSnap,kData,ws,jSnap,eSnap]=await Promise.all([
+        cUsers().doc(uid).get(),cCairan(uid).doc(tgl).get(),getKeluarFS(uid,tgl),getBBAll(uid,1),
+        cJadwal(uid).get().catch(()=>({docs:[]})),
+        cEduk(uid).orderBy("createdAt","desc").get().catch(()=>({docs:[]}))
+      ]);
       const p=pSnap.exists?pSnap.data():{};
       const cData=cSnap.exists?cSnap.data():{};
       const total=cData.total||0;
-      const batas=p.urin==="ada"?500+(p.u24||0):500;
-      const status=cData.status||(p.dw?total>batas?"red":total/batas>0.8?"yellow":"green":"unknown");
+      const batas=targetFromProfil(p);
+      const keluar=kData&&kData.total?kData.total:0,neraca=total-keluar;
+      const lastBB=ws[ws.length-1];
+      const idwgPct=lastBB?lastBB.pct:null;
+      const status=p.dw?computeEWS(total,batas,idwgPct,neraca).overall:"unknown";
       let lbl="Belum ada data",bc="x";
       if(status==="green"){lbl="Aman";bc="g";safeN++;}
-      else if(status==="yellow"){lbl="Peringatan";bc="y";}
-      else if(status==="red"){lbl="Bahaya";bc="r";alertN++;}
+      else if(status==="yellow"){lbl="Perhatian";bc="y";warnN++;}
+      else if(status==="red"){lbl="Berisiko";bc="r";alertN++;}
+      if(idwgPct!==null&&idwgPct!==undefined){sumIdwgAll+=idwgPct;cntIdwgAll++;}
+      const jadwalAll=(jSnap.docs||[]).map(d=>d.data());
+      const pastJadwal=jadwalAll.filter(j=>j.tgl<tgl&&j.hadir!==null&&j.hadir!==undefined);
+      pastJadwalCount+=pastJadwal.length;hadirCount+=pastJadwal.filter(j=>j.hadir===true).length;
+      const eduItems=(eSnap.docs||[]).map(d=>d.data());
+      const perawatItems=eduItems.filter(e=>e.fromType==="perawat");
+      eduSentTotal+=perawatItems.length;
+      if(perawatItems.length){patientsWithEdu++;if(perawatItems[0].read)patientsReadLatest++;}
       const nama=p.nama||doc.data().nama||"(belum diisi)";
       const av=nama.substring(0,2).toUpperCase();
       const uidShort=uid.substring(0,8)+"...";
@@ -1259,6 +1683,13 @@ async function loadNurse(){
         '</div>'
       );
     }
+    document.getElementById("st-tercapai").textContent=safeN;
+    document.getElementById("st-lebih").textContent=alertN;
+    document.getElementById("st-peringatan").textContent=warnN;
+    document.getElementById("st-idwg").textContent=cntIdwgAll?(sumIdwgAll/cntIdwgAll).toFixed(1)+"%":"--";
+    document.getElementById("st-hd").textContent=pastJadwalCount?Math.round(hadirCount/pastJadwalCount*100)+"%":"--";
+    document.getElementById("st-edukirim").textContent=eduSentTotal;
+    document.getElementById("st-edubaca").textContent=patientsReadLatest+" dari "+patientsWithEdu+" pasien";
     el.innerHTML=rows.length?rows.join(""):'<div class="empty"><p>Belum ada data pasien.</p></div>';
     document.getElementById("nrs-alert").textContent=alertN;
     document.getElementById("nrs-aman").textContent=safeN;
@@ -1291,6 +1722,7 @@ async function loadNurseJadwalToday(){
 // ===== OVERLAY DETAIL PASIEN =====
 async function openDet(uid){
   _detUID=uid;
+  _ndFluidData=null;_ndWtData=null;
   document.getElementById("overlay-det").classList.remove("hidden");
   // Reset tab
   showDTab("dt-profil",document.querySelector(".dtab"));
@@ -1319,10 +1751,11 @@ async function openDet(uid){
   document.getElementById("nd-urin").value=p.urin==="ada"?"Ada Urin ("+(p.u24||0)+" ml/24jam)":"Anuria";
   document.getElementById("nd-dx").value=p.dx||"--";
   document.getElementById("nd-email").value=p.email||"--";
+  const ndTarget=document.getElementById("nd-target");if(ndTarget)ndTarget.value=p.targetCairan||"";
 
   // Ringkasan Klinis
   const masuk=cData.total||0,keluar=kData.total||0,neraca=masuk-keluar;
-  const batas=p.urin==="ada"?500+(p.u24||0):500;
+  const batas=targetFromProfil(p);
   const lastBB=ws[0];
   let rHtml='<div class="hrow"><span class="hk">Cairan Masuk Hari Ini</span><span class="hv '+(cData.status||"")+'">'+(masuk)+'/'+batas+' ml</span></div>'+
     '<div class="hrow"><span class="hk">Cairan Keluar Hari Ini</span><span class="hv" style="color:#C2410C">'+keluar+' ml</span></div>'+
@@ -1376,20 +1809,43 @@ async function openDet(uid){
   }
   document.getElementById("nd-jadwal").innerHTML=jHtml;
 
-  // Grafik (render setelah panel terbuka)
+  // Edukasi (rekomendasi + kirim + riwayat terkirim)
+  renderEduRecommendation(uid);
+  renderNdEduList(uid);
+  renderNdCatatan(uid);
+
+  // Grafik (fetch data now, redraw is triggered when tab becomes visible via drawNdGrafik())
   setTimeout(async()=>{
-    // Grafik cairan
-    let cQ2=cCairan(uid).orderBy(firebase.firestore.FieldPath.documentId()).limitToLast(14);
-    let kQ2=cKeluar(uid).orderBy(firebase.firestore.FieldPath.documentId()).limitToLast(14);
-    const [cs2,ks2]=await Promise.all([cQ2.get().catch(()=>null),kQ2.get().catch(()=>null)]);
-    const allD=[...new Set([...(cs2?cs2.docs.map(d=>d.id):[]),...(ks2?ks2.docs.map(d=>d.id):[])].filter(Boolean))].sort();
-    const mkA=allD.map(t=>{const d=cs2?cs2.docs.find(x=>x.id===t):null;return d?d.data().total||0:null;});
-    const koA=allD.map(t=>{const d=ks2?ks2.docs.find(x=>x.id===t):null;return d?d.data().total||0:null;});
-    drawFluidChart(allD.map(t=>t.slice(5)),mkA,koA,[],document.getElementById("nd-fluid-canvas"));
+    // Grafik cairan - dibaca per-tanggal (get per dokumen), bukan query list,
+    // supaya konsisten dengan pola akses yang sudah terbukti berhasil di bagian lain
+    // (menghindari kemungkinan pembatasan izin "list" pada koleksi milik pasien lain).
+    const days=14,dates=[];
+    for(let i=days-1;i>=0;i--)dates.push(addDaysStr(today(),-i));
+    const results=await Promise.all(dates.map(d=>Promise.all([
+      cCairan(uid).doc(d).get().catch(e=>{console.error("Gagal ambil cairan masuk",d,e);return null;}),
+      cKeluar(uid).doc(d).get().catch(e=>{console.error("Gagal ambil cairan keluar",d,e);return null;})
+    ])));
+    const allD=[],mkA=[],koA=[];
+    dates.forEach((d,i)=>{
+      const [cs,ks]=results[i];
+      const hasC=cs&&cs.exists,hasK=ks&&ks.exists;
+      if(hasC||hasK){
+        allD.push(d);
+        mkA.push(hasC?(cs.data().total||0):null);
+        koA.push(hasK?(ks.data().total||0):null);
+      }
+    });
+    _ndFluidData={labels:allD.map(t=>t.slice(5)),mkA,koA};
     // Grafik BB
-    const wsFull=await getBBAll(uid,10);
-    drawChart(wsFull,document.getElementById("nd-wt-canvas"));
+    _ndWtData=await getBBAll(uid,10).catch(e=>{console.error("Gagal ambil riwayat berat badan",e);return[];});
+    drawNdGrafik();
   },100);
+}
+
+let _ndFluidData=null,_ndWtData=null;
+function drawNdGrafik(){
+  if(_ndFluidData)drawFluidChart(_ndFluidData.labels,_ndFluidData.mkA,_ndFluidData.koA,[],document.getElementById("nd-fluid-canvas"));
+  if(_ndWtData)drawChart(_ndWtData,document.getElementById("nd-wt-canvas"));
 }
 
 function closeOverlay(){document.getElementById("overlay-det").classList.add("hidden");_detUID=null;}
@@ -1398,6 +1854,410 @@ function showDTab(id,btn){
   document.querySelectorAll(".dpanel").forEach(p=>p.classList.remove("on"));
   document.getElementById(id).classList.add("on");
   if(btn)document.querySelectorAll(".dtab").forEach(b=>b.classList.toggle("on",b===btn));
+}
+
+// ===== PASIEN: KARTU ACHIEVEMENT HARIAN =====
+async function renderAchievementCard(){
+  if(ROLE==="perawat"||!UID)return;
+  const el=document.getElementById("ach-body");if(!el)return;
+  const tgl=today();
+  const [achSnap,harSnap]=await Promise.all([cAch(UID).get().catch(()=>null),cAchHarian(UID).doc(tgl).get().catch(()=>null)]);
+  const ach=achSnap&&achSnap.exists?achSnap.data():{points:0,streak:0,badges:[]};
+  const har=harSnap&&harSnap.exists?harSnap.data():null;
+  const achievedToday=har?har.achieved:false;
+  const streak=ach.streak||0;
+  const nextM=BADGE_MILESTONES.find(m=>m.days>streak);
+  const progressPct=nextM?Math.min(100,Math.round(streak/nextM.days*100)):100;
+  const lastBadge=ach.badges&&ach.badges.length?ach.badges[ach.badges.length-1]:null;
+  const sub=document.getElementById("ach-sub");
+  if(sub)sub.textContent=har?(achievedToday?"Target hari ini tercapai":"Target hari ini belum tercapai"):"Belum ada catatan cairan hari ini";
+  el.innerHTML=
+    '<div class="pill '+(achievedToday?"green":"yellow")+'" style="margin-bottom:11px"><div class="pdot"></div>'+(achievedToday?"Tercapai Hari Ini":"Belum Tercapai")+'</div>'+
+    '<div class="ach-stats">'+
+      '<div class="ach-stat"><div class="ach-stat-v">'+(ach.points||0)+'</div><div class="ach-stat-l">Poin Self-Care</div></div>'+
+      '<div class="ach-stat"><div class="ach-stat-v">'+streak+'</div><div class="ach-stat-l">Streak (Hari)</div></div>'+
+    '</div>'+
+    (lastBadge?'<div class="ach-badge-row"><span style="font-size:20px">'+lastBadge.icon+'</span> Badge Terakhir: <b>'+lastBadge.name+'</b></div>':'')+
+    (nextM?'<div class="prog" style="margin-top:10px;margin-bottom:0"><div class="prog-lbl"><span>Menuju '+nextM.name+'</span><span>'+streak+'/'+nextM.days+' hari</span></div><div class="prog-trk"><div class="prog-fill" style="width:'+progressPct+'%;background:var(--yellow)"></div></div></div>':'<div class="csub" style="margin-top:8px">🎉 Semua milestone tercapai!</div>');
+}
+
+// ===== PASIEN: NOTIFIKASI & RIWAYAT EDUKASI =====
+let _eduCache=[];
+async function renderEduNotif(){
+  if(ROLE==="perawat"||!UID)return;
+  const card=document.getElementById("edu-notif-card");if(!card)return;
+  const snap=await cEduk(UID).orderBy("createdAt","desc").limit(5).get().catch(()=>null);
+  const items=snap?snap.docs.map(d=>({id:d.id,...d.data()})):[];
+  if(!items.length){card.classList.add("hidden");return;}
+  card.classList.remove("hidden");
+  const unread=items.filter(i=>!i.read);
+  const sub=document.getElementById("edu-notif-sub");
+  if(sub)sub.textContent=unread.length?unread.length+" pesan belum dibaca":"Semua pesan sudah dibaca";
+  document.getElementById("edu-notif-list").innerHTML=items.slice(0,3).map(i=>
+    '<div class="edu-item '+(i.read?"":"unread")+'" onclick="openEduItem(\''+i.id+'\')">'+
+      '<div class="edu-item-top"><span class="edu-badge '+(i.fromType==="perawat"?"nurse":"system")+'">'+(i.fromType==="perawat"?(i.fromName||"Perawat"):"Sistem")+'</span>'+(!i.read?'<span class="edu-dot"></span>':'')+'</div>'+
+      '<div class="edu-item-title">'+i.title+'</div>'+
+      '<div class="edu-item-date">'+i.category+' · '+i.date+'</div>'+
+    '</div>'
+  ).join("");
+}
+
+async function renderEdukasiList(){
+  if(ROLE==="perawat"||!UID)return;
+  const el=document.getElementById("edu-list");if(!el)return;
+  el.innerHTML='<div class="empty"><p>Memuat...</p></div>';
+  const snap=await cEduk(UID).orderBy("createdAt","desc").limit(100).get().catch(()=>null);
+  _eduCache=snap?snap.docs.map(d=>({id:d.id,...d.data()})):[];
+  if(!_eduCache.length){el.innerHTML='<div class="empty"><p>Belum ada edukasi yang diterima.</p></div>';return;}
+  el.innerHTML=_eduCache.map(i=>
+    '<div class="edu-item '+(i.read?"":"unread")+'" onclick="openEduItem(\''+i.id+'\')" style="margin-bottom:8px">'+
+      '<div class="edu-item-top"><span class="edu-badge '+(i.fromType==="perawat"?"nurse":"system")+'">'+(i.fromType==="perawat"?(i.fromName||"Perawat"):"Sistem")+'</span>'+(!i.read?'<span class="edu-dot"></span>':'<span class="edu-read">Sudah Dibaca</span>')+'</div>'+
+      '<div class="edu-item-title">'+i.title+'</div>'+
+      '<div class="edu-item-date">'+i.category+' · '+i.date+'</div>'+
+    '</div>'
+  ).join("");
+}
+
+async function openEduItem(id){
+  let doc=_eduCache.find(i=>i.id===id);
+  if(!doc){const s=await cEduk(UID).doc(id).get().catch(()=>null);if(s&&s.exists)doc={id,...s.data()};}
+  if(!doc)return;
+  document.getElementById("edud-badge").textContent=doc.fromType==="perawat"?"Dari "+(doc.fromName||"Perawat"):"Sistem FerFlow";
+  document.getElementById("edud-badge").className="edu-badge "+(doc.fromType==="perawat"?"nurse":"system");
+  document.getElementById("edud-title").textContent=doc.title;
+  document.getElementById("edud-meta").textContent=doc.category+" · "+doc.date;
+  document.getElementById("edud-content").textContent=doc.content;
+  document.getElementById("edu-detail-overlay").classList.remove("hidden");
+  if(!doc.read){
+    await cEduk(UID).doc(id).set({read:true},{merge:true});
+    await renderEduNotif();
+    if(document.getElementById("pg-edukasi").classList.contains("on"))renderEdukasiList();
+  }
+}
+function closeEduDetail(){document.getElementById("edu-detail-overlay").classList.add("hidden");}
+
+// ===== EFEK PERAYAAN (CELEBRATION) =====
+function spawnConfetti(){
+  const wrap=document.getElementById("celeb-confetti");if(!wrap)return;
+  wrap.innerHTML="";
+  const colors=["#1B6FE8","#16A34A","#D97706","#DC2626","#7C3AED","#EC4899"];
+  for(let i=0;i<50;i++){
+    const s=document.createElement("span");
+    s.style.left=Math.random()*100+"%";
+    s.style.background=colors[Math.floor(Math.random()*colors.length)];
+    s.style.animationDuration=(2.2+Math.random()*1.6)+"s";
+    s.style.animationDelay=(Math.random()*0.4)+"s";
+    wrap.appendChild(s);
+  }
+}
+function showCelebration(res){
+  document.getElementById("celeb-points").textContent="+"+res.pointsDelta;
+  document.getElementById("celeb-streak").textContent=res.streak;
+  document.getElementById("celeb-sub").textContent=res.streak>1?"Kamu sudah konsisten "+res.streak+" hari berturut-turut!":"Kamu berhasil menjaga asupan cairan hari ini.";
+  const nb=document.getElementById("celeb-newbadge-box");
+  if(res.newBadge){
+    nb.classList.remove("hidden");
+    document.getElementById("celeb-newbadge-ico").textContent=res.newBadge.icon;
+    document.getElementById("celeb-newbadge-name").textContent=res.newBadge.name;
+    document.getElementById("celeb-badge-ico").textContent=res.newBadge.icon;
+  }else{
+    nb.classList.add("hidden");
+    document.getElementById("celeb-badge-ico").textContent="🏅";
+  }
+  spawnConfetti();
+  document.getElementById("celeb-overlay").classList.remove("hidden");
+}
+function closeCeleb(){document.getElementById("celeb-overlay").classList.add("hidden");}
+
+// ===== PERAWAT: KIRIM & MONITORING EDUKASI =====
+async function sendEdukasi(){
+  if(!_detUID)return;
+  const title=document.getElementById("nd-edu-title").value.trim();
+  const content=document.getElementById("nd-edu-content").value.trim();
+  const category=document.getElementById("nd-edu-cat").value;
+  if(!title||!content)return toast("Lengkapi judul dan isi edukasi");
+  const btn=document.getElementById("btn-send-edu");btn.disabled=true;btn.textContent="Mengirim...";
+  try{
+    const nurseSnap=await cUsers().doc(UID).get().catch(()=>null);
+    const fromName=(nurseSnap&&nurseSnap.exists&&nurseSnap.data().nama)?nurseSnap.data().nama:(EMAIL||"Perawat");
+    await cEduk(_detUID).add({title,content,category,fromType:"perawat",fromName,date:today(),read:false,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+    document.getElementById("nd-edu-title").value="";
+    document.getElementById("nd-edu-content").value="";
+    toast("Edukasi terkirim ke pasien");
+    await renderNdEduList(_detUID);
+  }catch(e){toast("Gagal: "+e.message);}
+  btn.disabled=false;btn.textContent="Kirim Edukasi";
+}
+
+async function renderNdEduList(uid){
+  const el=document.getElementById("nd-edu-list");if(!el)return;
+  const snap=await cEduk(uid).orderBy("createdAt","desc").limit(30).get().catch(()=>null);
+  const items=snap?snap.docs.map(d=>({id:d.id,...d.data()})):[];
+  if(!items.length){el.innerHTML='<div class="empty" style="padding:8px 0"><p>Belum ada edukasi terkirim.</p></div>';return;}
+  el.innerHTML=items.map(i=>
+    '<div class="hrow"><span class="hk">'+i.date+' · '+i.title+' <span style="color:var(--g400);font-weight:400">('+(i.fromType==="perawat"?i.category:"Otomatis")+')</span></span><span class="hv '+(i.read?"green":"yellow")+'">'+(i.read?"Sudah Dibaca":"Belum Dibaca")+'</span></div>'
+  ).join("");
+}
+
+async function renderEduRecommendation(uid){
+  const box=document.getElementById("nd-edu-reco");if(!box)return;
+  const snap=await cAchHarian(uid).orderBy(firebase.firestore.FieldPath.documentId(),"desc").limit(7).get().catch(()=>null);
+  const days=snap?snap.docs.map(d=>d.data()):[];
+  if(!days.length){box.classList.add("hidden");return;}
+  let overStreak=0,okStreak=0;
+  for(const d of days){if(d.achieved===false)overStreak++;else break;}
+  for(const d of days){if(d.achieved===true)okStreak++;else break;}
+  if(overStreak>=2){
+    box.classList.remove("hidden");
+    box.style.background="var(--red-s)";box.style.borderLeftColor="var(--red)";
+    box.innerHTML="<strong>⚠️ Rekomendasi:</strong><p style=\"margin-top:4px\">Pasien melebihi target cairan selama "+overStreak+" hari berturut-turut. Pertimbangkan mengirim edukasi mengenai pembatasan cairan atau risiko hipervolemia.</p>";
+  }else if(okStreak>=3){
+    box.classList.remove("hidden");
+    box.style.background="var(--green-s)";box.style.borderLeftColor="var(--green)";
+    box.innerHTML="<strong>🎉 Rekomendasi:</strong><p style=\"margin-top:4px\">Pasien berhasil mempertahankan target cairan selama "+okStreak+" hari berturut-turut. Pertimbangkan mengirim pesan apresiasi atau motivasi.</p>";
+  }else box.classList.add("hidden");
+}
+
+// ===== K. EARLY WARNING SYSTEM =====
+function computeEWS(total,batas,idwgPct,neraca){
+  let fluidLevel="green";
+  if(batas){if(total>batas)fluidLevel="red";else if(total/batas>0.8)fluidLevel="yellow";}
+  let idwgLevel="green";
+  if(idwgPct!==null&&idwgPct!==undefined){if(idwgPct>5)idwgLevel="red";else if(idwgPct>3)idwgLevel="yellow";}
+  let neracaLevel="green";
+  if(neraca!==null&&neraca!==undefined){if(neraca>1000)neracaLevel="red";else if(neraca>500)neracaLevel="yellow";}
+  const levels=[fluidLevel,idwgLevel,neracaLevel];
+  const overall=levels.includes("red")?"red":levels.includes("yellow")?"yellow":"green";
+  return {overall,fluidLevel,idwgLevel,neracaLevel};
+}
+
+async function renderEWS(){
+  if(ROLE==="perawat"||!UID)return;
+  const body=document.getElementById("ews-body");if(!body)return;
+  const tgl=today();
+  const [cSnap,kData,ws]=await Promise.all([cCairan(UID).doc(tgl).get().catch(()=>null),getKeluarFS(UID,tgl),getBBAll(UID,1)]);
+  const total=cSnap&&cSnap.exists?(cSnap.data().total||0):0;
+  const keluar=kData&&kData.total?kData.total:0;
+  const neraca=total-keluar;
+  const lastBB=ws[ws.length-1];
+  const idwgPct=lastBB?lastBB.pct:null;
+  const ews=computeEWS(total,BATAS,idwgPct,neraca);
+  const map={green:{icon:"🟢",label:"Kondisi Aman",color:"var(--green)",bg:"var(--green-s)"},yellow:{icon:"🟡",label:"Perlu Perhatian",color:"var(--yellow)",bg:"var(--yellow-s)"},red:{icon:"🔴",label:"Kondisi Berisiko",color:"var(--red)",bg:"var(--red-s)"}};
+  const m=map[ews.overall];
+  const sub=document.getElementById("ews-sub");if(sub)sub.textContent=m.label;
+  const descParts=[
+    ews.fluidLevel==="red"?"Cairan melebihi target.":ews.fluidLevel==="yellow"?"Cairan mulai mendekati batas maksimum.":"Cairan sesuai target.",
+    ews.idwgLevel==="red"?"IDWG melebihi batas aman.":ews.idwgLevel==="yellow"?"IDWG mulai meningkat.":"IDWG dalam batas aman."
+  ];
+  if(ews.neracaLevel!=="green")descParts.push("Neraca cairan positif tinggi ("+neraca+" ml).");
+  let html='<div class="pill" style="background:'+m.bg+';color:'+m.color+';margin-bottom:10px"><div class="pdot" style="background:'+m.color+'"></div>'+m.icon+' '+m.label+'</div>'+
+    '<p style="font-size:12.5px;color:var(--g600);margin:0">'+descParts.join(" ")+'</p>';
+  if(ews.overall!=="green"){
+    const reko=["Mengurangi konsumsi cairan.","Menghindari makanan tinggi natrium.","Menggunakan gelas berukuran kecil.","Menghubungi atau berkonsultasi dengan perawat apabila kondisi berlanjut."];
+    html+='<div class="info-box" style="background:'+m.bg+';border-left-color:'+m.color+'"><strong style="font-size:12.5px">Rekomendasi Tindakan:</strong><ul style="margin:6px 0 0 18px;padding:0;font-size:12px;color:var(--g700)">'+reko.map(r=>'<li style="margin-bottom:3px">'+r+'</li>').join("")+'</ul></div>';
+  }
+  body.innerHTML=html;
+}
+
+// ===== J. REMINDER & NOTIFIKASI =====
+async function renderReminderChecklist(jadwalIn){
+  if(ROLE==="perawat"||!UID)return;
+  const box=document.getElementById("rem-list");if(!box)return;
+  const tgl=today();
+  let jadwal=jadwalIn;
+  if(!jadwal){try{const s=await cJadwal(UID).orderBy("tgl").get();jadwal=s.docs.map(d=>({id:d.id,...d.data()}));}catch{jadwal=[];}}
+  const [cSnap,kData]=await Promise.all([cCairan(UID).doc(tgl).get().catch(()=>null),getKeluarFS(UID,tgl)]);
+  const cData=cSnap&&cSnap.exists?cSnap.data():{};
+  const doneMasuk=(cData.items||[]).length>0;
+  const doneKeluar=kData&&kData.total!==undefined;
+  const todayHD=jadwal.find(j=>j.tgl===tgl);
+  const tomorrowHD=jadwal.find(j=>j.tgl===addDaysStr(tgl,1));
+  const yesterdayHD=jadwal.find(j=>j.tgl===addDaysStr(tgl,-1));
+  let doneBBPost=false;
+  if(todayHD||yesterdayHD){
+    const bbTgl=todayHD?tgl:addDaysStr(tgl,-1);
+    const bbSnap=await cBB(UID).doc(bbTgl).get().catch(()=>null);
+    doneBBPost=!!(bbSnap&&bbSnap.exists&&bbSnap.data().post!=null);
+  }
+  const items=[
+    {label:"Catat asupan cairan masuk hari ini",done:doneMasuk,go:"pg-cairan"},
+    {label:"Catat cairan keluar hari ini",done:doneKeluar,go:"pg-keluar"}
+  ];
+  if(todayHD)items.push({label:"Catat berat badan pre & post HD hari ini",done:doneBBPost,go:"pg-bb"});
+  else if(yesterdayHD&&!doneBBPost)items.push({label:"Lengkapi berat badan post-HD kemarin",done:false,go:"pg-bb"});
+  let banner="";
+  if(todayHD)banner='<div class="pill yellow" style="margin-bottom:10px">🔔 Jadwal HD hari ini ('+todayHD.shift+')</div>';
+  else if(tomorrowHD)banner='<div class="pill yellow" style="margin-bottom:10px">🔔 Jadwal HD besok ('+tomorrowHD.shift+')</div>';
+  const pending=items.filter(i=>!i.done).length;
+  const sub=document.getElementById("rem-sub");if(sub)sub.textContent=pending?pending+" hal belum dicatat hari ini":"Semua catatan hari ini sudah lengkap";
+  box.innerHTML=banner+items.map(i=>
+    '<div class="rem-item '+(i.done?"done":"pending")+'" '+(i.done?"":'onclick="goPage(\''+i.go+'\')"')+'>'+
+      '<span class="rem-ico">'+(i.done?"✅":"⏰")+'</span><span class="rem-lbl">'+i.label+'</span>'+
+      (i.done?"":'<span class="rem-cta">Isi</span>')+
+    '</div>'
+  ).join("");
+}
+
+let _remInterval=null;
+function initReminders(){
+  if(ROLE==="perawat")return;
+  if(_remInterval)clearInterval(_remInterval);
+  _remInterval=setInterval(reminderTick,60000);
+  reminderTick();
+}
+async function reminderTick(){
+  if(ROLE==="perawat"||!UID)return;
+  const p=await loadProfilFS();if(!p)return;
+  const remTime=p.reminderTime||"20:00";
+  const now=new Date(),hhmm=String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
+  if(hhmm!==remTime)return;
+  const key="_remFired_"+today();
+  if(sessionStorage.getItem(key)==="1")return;
+  sessionStorage.setItem(key,"1");
+  const cSnap=await cCairan(UID).doc(today()).get().catch(()=>null);
+  const done=cSnap&&cSnap.exists&&(cSnap.data().items||[]).length>0;
+  if(done)return;
+  const msg="Jangan lupa mencatat asupan cairan, cairan keluar, dan berat badan hari ini.";
+  if(typeof Notification!=="undefined"&&Notification.permission==="granted")new Notification("Pengingat FerFlow",{body:msg});
+  toast("⏰ "+msg);
+}
+async function saveReminderTime(){
+  const el=document.getElementById("p-remind");if(!el)return;
+  const val=el.value||"20:00";
+  try{
+    await cUsers().doc(UID).set({reminderTime:val},{merge:true});
+    if(typeof Notification!=="undefined"&&Notification.permission==="default")await Notification.requestPermission();
+    toast("Waktu pengingat disimpan: "+val);
+  }catch(e){toast("Gagal: "+e.message);}
+}
+
+// ===== L. TARGET CAIRAN INDIVIDUAL (PERAWAT) =====
+async function saveTargetCairan(){
+  if(!_detUID)return;
+  const raw=document.getElementById("nd-target").value;
+  const val=parseFloat(raw);
+  const btn=document.getElementById("btn-savetarget");if(btn){btn.disabled=true;btn.textContent="Menyimpan...";}
+  try{
+    await cUsers().doc(_detUID).set({targetCairan:(val&&val>0)?val:0},{merge:true});
+    toast("Target cairan disimpan");
+    await openDet(_detUID);
+  }catch(e){toast("Gagal: "+e.message);}
+  if(btn){btn.disabled=false;btn.textContent="Simpan Target";}
+}
+
+// ===== N. CATATAN HARIAN PASIEN =====
+async function loadTodayCatatan(){
+  if(ROLE==="perawat"||!UID)return;
+  const el=document.getElementById("cat-keluhan");if(!el)return;
+  try{
+    const s=await cCatatan(UID).doc(today()).get();
+    if(s.exists){
+      const d=s.data();
+      document.getElementById("cat-keluhan").value=d.keluhan||"";
+      document.getElementById("cat-haus").value=d.haus||"";
+      document.getElementById("cat-nafsu").value=d.nafsu||"";
+      document.getElementById("cat-kondisi").value=d.kondisi||"";
+      document.getElementById("cat-lainnya").value=d.lainnya||"";
+    }
+  }catch(e){console.error("Gagal memuat catatan harian:",e);}
+}
+async function saveCatatan(){
+  if(!UID)return;
+  const data={
+    keluhan:document.getElementById("cat-keluhan").value.trim(),
+    haus:document.getElementById("cat-haus").value,
+    nafsu:document.getElementById("cat-nafsu").value,
+    kondisi:document.getElementById("cat-kondisi").value.trim(),
+    lainnya:document.getElementById("cat-lainnya").value.trim(),
+    date:today(),
+    updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+  };
+  const btn=document.getElementById("btn-savecatatan");btn.disabled=true;btn.textContent="Menyimpan...";
+  try{
+    await cCatatan(UID).doc(today()).set(data,{merge:true});
+    toast("Catatan hari ini tersimpan");
+  }catch(e){toast("Gagal: "+e.message);}
+  btn.disabled=false;btn.textContent="Simpan Catatan Hari Ini";
+}
+async function renderNdCatatan(uid){
+  const el=document.getElementById("nd-catatan-list");if(!el)return;
+  el.innerHTML='<div class="empty" style="padding:8px 0"><p>Memuat...</p></div>';
+  const days=7,dates=[];for(let i=days-1;i>=0;i--)dates.push(addDaysStr(today(),-i));
+  const results=await Promise.all(dates.map(d=>cCatatan(uid).doc(d).get().catch(e=>{console.error("Gagal ambil catatan",d,e);return null;})));
+  const items=[];
+  dates.forEach((d,i)=>{const s=results[i];if(s&&s.exists){const dt=s.data();if(dt.keluhan||dt.haus||dt.nafsu||dt.kondisi||dt.lainnya)items.push({date:d,...dt});}});
+  items.reverse();
+  if(!items.length){el.innerHTML='<div class="empty" style="padding:8px 0"><p>Belum ada catatan dari pasien.</p></div>';return;}
+  el.innerHTML=items.map(i=>
+    '<div class="hrow" style="display:block;padding:10px 0">'+
+      '<div style="font-size:12px;font-weight:700;color:var(--g700);margin-bottom:4px">'+i.date+'</div>'+
+      (i.keluhan?'<div style="font-size:12.5px;color:var(--g600)">Keluhan: '+i.keluhan+'</div>':'')+
+      (i.haus?'<div style="font-size:12.5px;color:var(--g600)">Rasa Haus: '+i.haus+'</div>':'')+
+      (i.nafsu?'<div style="font-size:12.5px;color:var(--g600)">Nafsu Makan: '+i.nafsu+'</div>':'')+
+      (i.kondisi?'<div style="font-size:12.5px;color:var(--g600)">Kondisi Tubuh: '+i.kondisi+'</div>':'')+
+      (i.lainnya?'<div style="font-size:12.5px;color:var(--g600)">Catatan: '+i.lainnya+'</div>':'')+
+    '</div>'
+  ).join("");
+}
+
+// ===== M. RINGKASAN MONITORING (MINGGUAN & BULANAN) =====
+let _ringPeriod="week";
+function fRingkasan(period,btn){
+  document.querySelectorAll("#ring-ftabs .ftab").forEach(b=>b.classList.remove("on"));btn.classList.add("on");
+  _ringPeriod=period;renderRingkasan(period);
+}
+async function renderRingkasan(period){
+  if(ROLE==="perawat"||!UID)return;
+  const body=document.getElementById("ringkasan-body");if(!body)return;
+  body.innerHTML='<div class="empty" style="padding:8px 0"><p>Memuat...</p></div>';
+  const days=period==="month"?30:7;
+  const dates=[];for(let i=days-1;i>=0;i--)dates.push(addDaysStr(today(),-i));
+  const [achArr,cArr,bbArr]=await Promise.all([
+    Promise.all(dates.map(d=>cAchHarian(UID).doc(d).get().catch(()=>null))),
+    Promise.all(dates.map(d=>cCairan(UID).doc(d).get().catch(()=>null))),
+    Promise.all(dates.map(d=>cBB(UID).doc(d).get().catch(()=>null)))
+  ]);
+  const kArr=await Promise.all(dates.map(d=>getKeluarFS(UID,d)));
+  let tercapai=0,tidak=0,sumMasuk=0,cntMasuk=0,sumKeluar=0,cntKeluar=0,sumIdwg=0,cntIdwg=0,sumNeraca=0,cntNeraca=0;
+  const masukArr=[],keluarArr=[],neracaArr=[],labels=[];
+  dates.forEach((d,i)=>{
+    const ach=achArr[i]&&achArr[i].exists?achArr[i].data():null;
+    if(ach){if(ach.achieved)tercapai++;else tidak++;}
+    const c=cArr[i]&&cArr[i].exists?cArr[i].data():null;
+    const k=kArr[i];
+    const masuk=c?(c.total||0):null,keluar=(k&&k.total!==undefined)?k.total:null;
+    if(masuk!==null){sumMasuk+=masuk;cntMasuk++;}
+    if(keluar!==null){sumKeluar+=keluar;cntKeluar++;}
+    if(masuk!==null&&keluar!==null){sumNeraca+=(masuk-keluar);cntNeraca++;}
+    const bb=bbArr[i]&&bbArr[i].exists?bbArr[i].data():null;
+    if(bb&&bb.pct!==null&&bb.pct!==undefined){sumIdwg+=bb.pct;cntIdwg++;}
+    labels.push(d.slice(5));masukArr.push(masuk);keluarArr.push(keluar);neracaArr.push(masuk!==null&&keluar!==null?masuk-keluar:null);
+  });
+  const edukSnap=await cEduk(UID).where("date",">=",dates[0]).get().catch(()=>null);
+  const edukCount=edukSnap?edukSnap.size:0;
+  const achSnap=await cAch(UID).get().catch(()=>null);
+  const badgesAll=achSnap&&achSnap.exists?(achSnap.data().badges||[]):[];
+  const badgesInPeriod=badgesAll.filter(b=>b.date>=dates[0]);
+  const avgMasuk=cntMasuk?Math.round(sumMasuk/cntMasuk):0;
+  const avgKeluar=cntKeluar?Math.round(sumKeluar/cntKeluar):0;
+  const avgIdwg=cntIdwg?(sumIdwg/cntIdwg).toFixed(1):"--";
+  const avgNeraca=cntNeraca?Math.round(sumNeraca/cntNeraca):0;
+  body.innerHTML=
+    '<div class="ach-stats" style="grid-template-columns:repeat(2,1fr)">'+
+      '<div class="ach-stat"><div class="ach-stat-v" style="color:var(--green)">'+tercapai+'</div><div class="ach-stat-l">Hari Target Tercapai</div></div>'+
+      '<div class="ach-stat"><div class="ach-stat-v" style="color:var(--red)">'+tidak+'</div><div class="ach-stat-l">Hari Target Tidak Tercapai</div></div>'+
+    '</div>'+
+    '<div class="hrow"><span class="hk">Rata-rata Cairan Masuk</span><span class="hv">'+avgMasuk+' ml</span></div>'+
+    '<div class="hrow"><span class="hk">Rata-rata Cairan Keluar</span><span class="hv">'+avgKeluar+' ml</span></div>'+
+    '<div class="hrow"><span class="hk">Rata-rata Neraca Cairan</span><span class="hv">'+(avgNeraca>=0?"+":"")+avgNeraca+' ml</span></div>'+
+    '<div class="hrow"><span class="hk">Rata-rata IDWG</span><span class="hv">'+avgIdwg+(avgIdwg!=="--"?"%":"")+'</span></div>'+
+    '<div class="hrow"><span class="hk">Achievement Diperoleh</span><span class="hv">'+(badgesInPeriod.length?badgesInPeriod.map(b=>b.icon||"🏅").join(" "):"--")+'</span></div>'+
+    '<div class="hrow"><span class="hk">Edukasi Diterima</span><span class="hv">'+edukCount+' pesan</span></div>';
+  const chartWrap=document.getElementById("ring-chart-wrap");
+  if(period==="month"){
+    chartWrap.classList.remove("hidden");
+    setTimeout(()=>drawFluidChart(labels,masukArr,keluarArr,neracaArr,document.getElementById("ring-chart")),50);
+  }else chartWrap.classList.add("hidden");
 }
 
 // ===== PERAWAT: RIWAYAT =====
@@ -1490,7 +2350,232 @@ async function exportJSON(){
   toast("Backup diekspor");
 }
 
+function toggleAcc(el){el.classList.toggle("open");}
 function dlFile(name,content,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();}
+
+// ===== P. EXPORT LAPORAN (PDF & EXCEL) =====
+async function gatherPatientReportData(uid,days){
+  days=days||30;
+  const dates=[];for(let i=days-1;i>=0;i--)dates.push(addDaysStr(today(),-i));
+  const [pSnap,achSnap,jSnap,eSnap]=await Promise.all([
+    cUsers().doc(uid).get().catch(()=>null),
+    cAch(uid).get().catch(()=>null),
+    cJadwal(uid).get().catch(()=>({docs:[]})),
+    cEduk(uid).orderBy("createdAt","desc").get().catch(()=>({docs:[]}))
+  ]);
+  const p=pSnap&&pSnap.exists?pSnap.data():{};
+  const [cArr,kArr,bbArr,catArr,achHarArr]=await Promise.all([
+    Promise.all(dates.map(d=>cCairan(uid).doc(d).get().catch(()=>null))),
+    Promise.all(dates.map(d=>getKeluarFS(uid,d))),
+    Promise.all(dates.map(d=>cBB(uid).doc(d).get().catch(()=>null))),
+    Promise.all(dates.map(d=>cCatatan(uid).doc(d).get().catch(()=>null))),
+    Promise.all(dates.map(d=>cAchHarian(uid).doc(d).get().catch(()=>null)))
+  ]);
+  const rows=dates.map((d,i)=>{
+    const c=cArr[i]&&cArr[i].exists?cArr[i].data():null;
+    const k=kArr[i];
+    const bb=bbArr[i]&&bbArr[i].exists?bbArr[i].data():null;
+    const cat=catArr[i]&&catArr[i].exists?catArr[i].data():null;
+    const ach=achHarArr[i]&&achHarArr[i].exists?achHarArr[i].data():null;
+    const keluar=(k&&k.total!==undefined)?k.total:null;
+    return {tgl:d,masuk:c?(c.total??null):null,batas:c?(c.batas??null):null,status:c?c.status:null,keluar,neraca:(c&&keluar!=null)?(c.total-keluar):null,bbPre:bb?bb.pre:null,bbPost:bb?bb.post:null,idwg:bb?bb.idwg:null,idwgPct:bb?bb.pct:null,catatan:cat,achieved:ach?ach.achieved:null};
+  });
+  const jadwal=(jSnap.docs||[]).map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.tgl<b.tgl?-1:1);
+  const edukasi=(eSnap.docs||[]).map(d=>({id:d.id,...d.data()}));
+  const ach=achSnap&&achSnap.exists?achSnap.data():{points:0,streak:0,badges:[]};
+  return {p,rows,jadwal,edukasi,ach};
+}
+
+async function exportExcelReport(uid){
+  if(typeof XLSX==="undefined")return toast("Pustaka Excel gagal dimuat. Periksa koneksi internet.");
+  toast("Menyiapkan laporan Excel...");
+  try{
+    const data=await gatherPatientReportData(uid,30);
+    const wb=XLSX.utils.book_new();
+    const profilRows=[["Profil Pasien"],[],["Nama",data.p.nama||"-"],["Usia",data.p.usia||"-"],["BB Kering (kg)",data.p.dw||"-"],["Status Urin",data.p.urin==="ada"?"Ada Urin":"Anuria"],["Urin 24 Jam (ml)",data.p.u24||0],["Diagnosa",data.p.dx||"-"],["Target Cairan Harian (ml)",targetFromProfil(data.p)],["Email",data.p.email||"-"]];
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(profilRows),"Profil");
+    const cairanRows=[["Tanggal","Cairan Masuk (ml)","Batas (ml)","Cairan Keluar (ml)","Neraca (ml)","Status","Target Tercapai"]];
+    data.rows.forEach(r=>cairanRows.push([r.tgl,r.masuk,r.batas,r.keluar,r.neraca,r.status||"",r.achieved===true?"Ya":r.achieved===false?"Tidak":""]));
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(cairanRows),"Cairan & Neraca");
+    const bbRows=[["Tanggal","BB Pre-HD (kg)","BB Post-HD (kg)","IDWG (kg)","IDWG (%)"]];
+    data.rows.forEach(r=>{if(r.bbPre!=null||r.bbPost!=null)bbRows.push([r.tgl,r.bbPre,r.bbPost,r.idwg,r.idwgPct]);});
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(bbRows),"Berat Badan & IDWG");
+    const jRows=[["Tanggal","Shift","Kehadiran","Catatan"]];
+    data.jadwal.forEach(j=>jRows.push([j.tgl,j.shift||"",j.hadir===true?"Hadir":j.hadir===false?"Tidak Hadir":"Belum Dicatat",j.note||""]));
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(jRows),"Jadwal HD");
+    const achRows=[["Poin Self-Care",data.ach.points||0],["Streak Saat Ini (hari)",data.ach.streak||0],[],["Badge","Tanggal Diperoleh"]];
+    (data.ach.badges||[]).forEach(b=>achRows.push([b.name,b.date]));
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(achRows),"Achievement");
+    const eduRows=[["Tanggal","Judul","Kategori","Dari","Status Baca"]];
+    data.edukasi.forEach(e=>eduRows.push([e.date,e.title,e.category,e.fromType==="perawat"?(e.fromName||"Perawat"):"Sistem",e.read?"Sudah Dibaca":"Belum Dibaca"]));
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(eduRows),"Riwayat Edukasi");
+    const catRows=[["Tanggal","Keluhan","Rasa Haus","Nafsu Makan","Kondisi Tubuh","Catatan Lainnya"]];
+    data.rows.forEach(r=>{if(r.catatan)catRows.push([r.tgl,r.catatan.keluhan||"",r.catatan.haus||"",r.catatan.nafsu||"",r.catatan.kondisi||"",r.catatan.lainnya||""]);});
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(catRows),"Catatan Pasien");
+    XLSX.writeFile(wb,"Laporan_"+(data.p.nama||"Pasien").replace(/[^a-zA-Z0-9]/g,"_")+".xlsx");
+    toast("Laporan Excel berhasil diunduh");
+  }catch(e){console.error(e);toast("Gagal membuat laporan Excel: "+e.message);}
+}
+
+async function exportPDFReport(uid){
+  if(typeof window.jspdf==="undefined")return toast("Pustaka PDF gagal dimuat. Periksa koneksi internet.");
+  toast("Menyiapkan laporan PDF...");
+  try{
+    const data=await gatherPatientReportData(uid,30);
+    const {jsPDF}=window.jspdf;
+    const doc=new jsPDF();
+    let y=20;
+    function checkPage(){if(y>275){doc.addPage();y=20;}}
+    function h1(t){checkPage();doc.setFontSize(13);doc.setFont(undefined,"bold");doc.text(t,14,y);y+=7;doc.setFont(undefined,"normal");doc.setFontSize(10);}
+    function line(t){checkPage();doc.text(t,14,y);y+=5.5;}
+    doc.setFontSize(17);doc.setFont(undefined,"bold");doc.text("Laporan Monitoring Pasien - FerFlow",14,y);y+=9;
+    doc.setFontSize(9);doc.setFont(undefined,"normal");doc.text("Dicetak: "+new Date().toLocaleDateString("id-ID",{weekday:"long",year:"numeric",month:"long",day:"numeric"}),14,y);y+=9;
+
+    h1("Profil Pasien");
+    line("Nama: "+(data.p.nama||"-"));
+    line("Usia: "+(data.p.usia||"-")+" tahun");
+    line("BB Kering: "+(data.p.dw||"-")+" kg");
+    line("Status Urin: "+(data.p.urin==="ada"?"Ada Urin ("+(data.p.u24||0)+" ml/24 jam)":"Anuria"));
+    line("Diagnosa: "+(data.p.dx||"-"));
+    line("Target Cairan Harian: "+targetFromProfil(data.p)+" ml");
+    y+=3;
+
+    h1("Riwayat Cairan & Neraca (30 Hari Terakhir)");
+    let anyC=false;
+    data.rows.forEach(r=>{if(r.masuk!=null||r.keluar!=null){anyC=true;line(r.tgl+" - Masuk: "+(r.masuk??"-")+" ml, Keluar: "+(r.keluar??"-")+" ml, Neraca: "+(r.neraca??"-")+" ml, Status: "+(r.status||"-"));}});
+    if(!anyC)line("Belum ada data cairan pada periode ini.");
+    y+=3;
+
+    h1("Riwayat Berat Badan & IDWG");
+    let anyBB=false;
+    data.rows.forEach(r=>{if(r.bbPre!=null||r.bbPost!=null){anyBB=true;line(r.tgl+" - Pre: "+(r.bbPre??"-")+" kg, Post: "+(r.bbPost??"-")+" kg, IDWG: "+(r.idwg??"-")+" kg ("+(r.idwgPct??"-")+"%)");}});
+    if(!anyBB)line("Belum ada data berat badan pada periode ini.");
+    y+=3;
+
+    h1("Jadwal Hemodialisis");
+    if(data.jadwal.length)data.jadwal.forEach(j=>line(j.tgl+" - "+(j.shift||"-")+" - "+(j.hadir===true?"Hadir":j.hadir===false?"Tidak Hadir":"Belum Dicatat")));
+    else line("Belum ada jadwal HD.");
+    y+=3;
+
+    h1("Achievement");
+    line("Poin Self-Care: "+(data.ach.points||0));
+    line("Streak Saat Ini: "+(data.ach.streak||0)+" hari");
+    if((data.ach.badges||[]).length)data.ach.badges.forEach(b=>line("Badge: "+b.name+" ("+b.date+")"));
+    else line("Belum ada badge yang diperoleh.");
+    y+=3;
+
+    h1("Riwayat Edukasi");
+    if(data.edukasi.length)data.edukasi.slice(0,20).forEach(e=>line(e.date+" - "+e.title+" ["+(e.fromType==="perawat"?(e.fromName||"Perawat"):"Sistem")+"] - "+(e.read?"Sudah Dibaca":"Belum Dibaca")));
+    else line("Belum ada edukasi yang diterima.");
+    y+=3;
+
+    h1("Catatan Harian Pasien");
+    let anyCat=false;
+    data.rows.forEach(r=>{
+      if(r.catatan&&(r.catatan.keluhan||r.catatan.kondisi||r.catatan.lainnya)){
+        anyCat=true;
+        line(r.tgl+" - Keluhan: "+(r.catatan.keluhan||"-")+", Haus: "+(r.catatan.haus||"-")+", Nafsu: "+(r.catatan.nafsu||"-"));
+        if(r.catatan.kondisi)line("   Kondisi: "+r.catatan.kondisi);
+        if(r.catatan.lainnya)line("   Catatan: "+r.catatan.lainnya);
+      }
+    });
+    if(!anyCat)line("Belum ada catatan harian dari pasien.");
+
+    try{
+      const labels=data.rows.map(r=>r.tgl.slice(5)),mk=data.rows.map(r=>r.masuk),ko=data.rows.map(r=>r.keluar),ne=data.rows.map(r=>r.neraca);
+      const wrap=document.createElement("div");
+      wrap.style.position="fixed";wrap.style.left="-9999px";wrap.style.top="0";wrap.style.width="600px";wrap.style.height="200px";
+      const tmpCanvas=document.createElement("canvas");
+      wrap.appendChild(tmpCanvas);document.body.appendChild(wrap);
+      drawFluidChart(labels,mk,ko,ne,tmpCanvas);
+      const imgData=tmpCanvas.toDataURL("image/png");
+      document.body.removeChild(wrap);
+      doc.addPage();y=20;
+      h1("Grafik Monitoring Cairan (30 Hari)");
+      doc.addImage(imgData,"PNG",14,y,182,61);
+    }catch(e){console.error("Gagal membuat grafik PDF:",e);}
+
+    doc.save("Laporan_"+(data.p.nama||"Pasien").replace(/[^a-zA-Z0-9]/g,"_")+".pdf");
+    toast("Laporan PDF berhasil diunduh");
+  }catch(e){console.error(e);toast("Gagal membuat laporan PDF: "+e.message);}
+}
+
+// ===== Q. TIMELINE MONITORING =====
+async function buildTimeline(uid,days){
+  days=days||14;
+  const dates=[];for(let i=days-1;i>=0;i--)dates.push(addDaysStr(today(),-i));
+  const [cArr,kArr,bbArr,catArr,achHarArr]=await Promise.all([
+    Promise.all(dates.map(d=>cCairan(uid).doc(d).get().catch(()=>null))),
+    Promise.all(dates.map(d=>getKeluarFS(uid,d))),
+    Promise.all(dates.map(d=>cBB(uid).doc(d).get().catch(()=>null))),
+    Promise.all(dates.map(d=>cCatatan(uid).doc(d).get().catch(()=>null))),
+    Promise.all(dates.map(d=>cAchHarian(uid).doc(d).get().catch(()=>null)))
+  ]);
+  const [jSnap,eSnap]=await Promise.all([
+    cJadwal(uid).get().catch(()=>({docs:[]})),
+    cEduk(uid).orderBy("createdAt","desc").get().catch(()=>({docs:[]}))
+  ]);
+  const jadwalByDate={};(jSnap.docs||[]).forEach(d=>{const j=d.data();if(j.tgl)jadwalByDate[j.tgl]=j;});
+  const edukByDate={};(eSnap.docs||[]).forEach(d=>{const e=d.data();if(e.date)(edukByDate[e.date]=edukByDate[e.date]||[]).push(e);});
+
+  const events=[];
+  dates.forEach((d,i)=>{
+    const c=cArr[i]&&cArr[i].exists?cArr[i].data():null;
+    const k=kArr[i];
+    const bb=bbArr[i]&&bbArr[i].exists?bbArr[i].data():null;
+    const cat=catArr[i]&&catArr[i].exists?catArr[i].data():null;
+    const ach=achHarArr[i]&&achHarArr[i].exists?achHarArr[i].data():null;
+    const jad=jadwalByDate[d];
+    const edus=edukByDate[d]||[];
+    if(c&&(c.items||[]).length)events.push({date:d,icon:"💧",label:"Cairan masuk dicatat",detail:(c.total||0)+" ml"});
+    if(k&&k.total!==undefined)events.push({date:d,icon:"🚽",label:"Cairan keluar dicatat",detail:(k.total||0)+" ml"});
+    if(bb)events.push({date:d,icon:"⚖️",label:"Berat badan & IDWG dicatat",detail:(bb.pre!=null?"Pre: "+bb.pre+" kg ":"")+(bb.post!=null?"Post: "+bb.post+" kg ":"")+(bb.pct!=null?"IDWG: "+bb.pct+"%":"")});
+    if(jad)events.push({date:d,icon:"🏥",label:"Jadwal Hemodialisis ("+(jad.shift||"-")+")",detail:jad.hadir===true?"Hadir":jad.hadir===false?"Tidak Hadir":"Belum Dicatat"});
+    if(ach&&ach.achieved!=null)events.push({date:d,icon:ach.achieved?"🏆":"⚠️",label:ach.achieved?"Target cairan tercapai":"Target cairan tidak tercapai",detail:ach.achieved?("Streak: "+(ach.streak||0)+" hari"):""});
+    edus.forEach(e=>events.push({date:d,icon:e.fromType==="perawat"?"👩‍⚕️":"🤖",label:(e.fromType==="perawat"?"Edukasi dari perawat: ":"Edukasi otomatis: ")+e.title,detail:e.read?"Sudah dibaca":"Belum dibaca"}));
+    if(cat&&(cat.keluhan||cat.kondisi||cat.lainnya||cat.haus||cat.nafsu))events.push({date:d,icon:"📝",label:"Catatan harian pasien",detail:cat.keluhan||cat.kondisi||cat.lainnya||"Dicatat"});
+  });
+  events.sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0);
+  return events;
+}
+
+function renderTimelineHTML(events){
+  if(!events.length)return '<div class="empty" style="padding:8px 0"><p>Belum ada aktivitas pada periode ini.</p></div>';
+  let html="",lastDate=null;
+  events.forEach(e=>{
+    if(e.date!==lastDate){html+='<div class="tl-date">'+e.date+'</div>';lastDate=e.date;}
+    html+='<div class="tl-item"><span class="tl-ico">'+e.icon+'</span><div class="tl-body"><div class="tl-lbl">'+e.label+'</div>'+(e.detail?'<div class="tl-detail">'+e.detail+'</div>':'')+'</div></div>';
+  });
+  return html;
+}
+
+let _tlDaysPatient="14";
+function fTimeline(days,btn){
+  document.querySelectorAll("#tl-ftabs .ftab").forEach(b=>b.classList.remove("on"));btn.classList.add("on");
+  _tlDaysPatient=days;renderPatientTimeline();
+}
+async function renderPatientTimeline(){
+  if(ROLE==="perawat"||!UID)return;
+  const el=document.getElementById("tl-list");if(!el)return;
+  el.innerHTML='<div class="empty" style="padding:8px 0"><p>Memuat...</p></div>';
+  const days=_tlDaysPatient==="30"?30:_tlDaysPatient==="7"?7:14;
+  const events=await buildTimeline(UID,days);
+  el.innerHTML=renderTimelineHTML(events);
+}
+
+let _tlDaysNurse="14";
+function fTimelineNurse(days,btn){
+  document.querySelectorAll("#ndtl-ftabs .ftab").forEach(b=>b.classList.remove("on"));btn.classList.add("on");
+  _tlDaysNurse=days;renderNurseTimeline();
+}
+async function renderNurseTimeline(){
+  if(!_detUID)return;
+  const el=document.getElementById("ndtl-list");if(!el)return;
+  el.innerHTML='<div class="empty" style="padding:8px 0"><p>Memuat...</p></div>';
+  const days=_tlDaysNurse==="30"?30:_tlDaysNurse==="7"?7:14;
+  const events=await buildTimeline(_detUID,days);
+  el.innerHTML=renderTimelineHTML(events);
+}
 </script>
 </body>
 </html>
